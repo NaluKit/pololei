@@ -6,6 +6,10 @@ reference in `docs/api/<version>.md`.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-29
+
+See the [API reference for 1.1.0](docs/api/1.1.0.md). This release adds release evidence (test evidence, release preparation script) and more public test data; the library API is unchanged compared with 1.0.0.
+
 ### Added
 
 - Test evidence of the release run: the GitHub release carries `pololei-<version>-test-evidence.tar.gz`
@@ -199,7 +203,8 @@ keep their results unless listed under *Changed behaviour*.
 - `Iban.random(...)` does not calculate national check digits; use `Iban.builder().nationalCheckDigits(true).buildRandom(random)`.
 - Country data stays SWIFT IBAN registry release 100, prefixes of iban4j outside the registry are rejected.
 
-[Unreleased]: https://github.com/NaluKit/pololei/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/NaluKit/pololei/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/NaluKit/pololei/releases/tag/1.1.0
 [1.0.0]: https://github.com/NaluKit/pololei/releases/tag/1.0.0
 [1.0.0-rc01]: https://github.com/NaluKit/pololei/releases/tag/1.0.0-rc01
 
