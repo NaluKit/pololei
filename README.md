@@ -461,6 +461,13 @@ and APIs such as `List.getFirst()`, only in tests and scripts. The GWT build cat
 - from iban4g: [docs/migration-iban4g.md](docs/migration-iban4g.md)
 - from iban4j: [docs/migration-iban4j.md](docs/migration-iban4j.md)
 
+## Comparison
+
+The [library comparison](https://www.nalukit.org/content/pololei/library-comparison.html) ([German](docs/library-comparison/index.html),
+[English](docs/library-comparison/feature-matrix.html) source, [written comparison in German](Comparsion.md)) sets pololei against iban4j, jbanking,
+iban-commons, java-iban, iban4g and 15 more Java libraries, including the capabilities pololei does not offer.
+It compares documentation and sources of 29 November 2026; it is not a benchmark.
+
 ## Releases and security
 
 A release is published to Maven Central under group ID `io.github.nalukit` and tagged with its

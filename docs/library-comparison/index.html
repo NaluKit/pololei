@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pololei Bibliotheksvergleich</title>
+<link rel="alternate" hreflang="en" href="feature-matrix.html">
+<meta name="description" content="Vergleichsmatrix von Pololei mit Java-Bibliotheken für IBAN und BIC (Stand 29. November 2026).">
+<style>
+:root{
+  --bg:#f6f7f9;--surface:#fff;--text:#1c2430;--muted:#5d6878;--line:#dde2ea;--accent:#1f5fbf;
+  --y:#17803d;--ybg:#e3f5e9;--t:#9a6700;--tbg:#fff1cc;--n:#b42318;--nbg:#fde8e6;--u:#5d6878;--ubg:#eceff3;--o:#1f5fbf;--obg:#e5eefc;
+  --b:#6b3fa0;--bbg:#efe6fa;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12161c;--surface:#1a2029;--text:#e6eaf0;--muted:#9aa5b5;--line:#2b3441;--accent:#7fb0ff;
+  --y:#5fd48a;--ybg:#16301f;--t:#f0c35a;--tbg:#3a2f10;--n:#ff8f84;--nbg:#3b1b18;--u:#9aa5b5;--ubg:#262d38;--o:#7fb0ff;--obg:#172742;
+  --b:#c6a3f2;--bbg:#2b2040;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}
+header,main,footer{max-width:1280px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+h1{font-size:1.8rem;margin:0 0 4px}
+h2{font-size:1.3rem;margin:36px 0 8px}
+.sub{color:var(--muted);margin:0 0 12px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+.nav a{padding:5px 11px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:.88rem;background:var(--surface)}
+button,input{font:inherit;color:var(--text)}
+button{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 11px;cursor:pointer}
+input[type=search]{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-width:240px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.chip{border-radius:99px}
+.chip[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);max-height:80vh}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.88rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top;text-align:left}
+thead th{position:sticky;top:0;background:var(--surface);z-index:2;white-space:nowrap}
+tbody th{font-weight:600;min-width:230px;background:var(--surface)}
+.matrix tbody th,.matrix thead th:first-child{position:sticky;left:0;z-index:3}
+.matrix thead th:first-child{z-index:4}
+.matrix td{min-width:104px;text-align:center}
+td.pan,th.pan{box-shadow:inset 0 0 0 9999px rgba(31,95,191,.06)}
+.s{display:inline-block;min-width:26px;padding:1px 7px;border-radius:6px;font-weight:700}
+.s-y{color:var(--y);background:var(--ybg)}.s-t{color:var(--t);background:var(--tbg)}.s-n{color:var(--n);background:var(--nbg)}
+.s-u{color:var(--u);background:var(--ubg)}.s-o{color:var(--o);background:var(--obg)}
+.s-b{color:var(--b);background:var(--bbg)}
+.note{display:block;font-size:.76rem;color:var(--muted);margin-top:3px;text-align:center}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;margin:8px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card b{display:block;font-size:1.5rem}
+.meter{height:8px;border-radius:99px;background:var(--ubg);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--y)}
+.lib{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--ubg);font-size:.8rem}
+.hide{display:none}
+.src{font-size:.82rem;color:var(--muted)}
+ul.l{padding-left:20px}
+footer{padding-bottom:40px;color:var(--muted);font-size:.84rem;margin-top:30px}
+@media(max-width:640px){tbody th{min-width:160px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pololei im Vergleich mit Java-Bibliotheken für IBAN und BIC</h1>
+  <p class="sub">Stand 29. November 2026 · Pololei 1.1.0 · iban4j 3.2.14 · jbanking 4.3.0 · iban-commons 1.8.14 · Dokumentations- und Quellvergleich, keine neue gemeinsame Laufzeit- oder Konformitätsprüfung</p>
+  <p>Pololei deckt IBAN, BIC, BBAN-Felder und nationale Prüfziffern in einer Bibliothek ab. Die deutlichsten Lücken liegen bei Bankverzeichnissen, deutschen Kontoprüfverfahren und der Java-Basis (21). Stärken sind die gemeinsame JVM-/GWT-Codebasis, strukturierte Prüfergebnisse, pro Validator konfigurierbare nationale Prüfungen und die optionalen Module für Gläubigerkennungen und EPC-Payloads.</p>
+  <nav class="nav" aria-label="Abschnitte">
+    <a href="#matrix">Funktionsmatrix</a><a href="#weitere">Weitere Bibliotheken</a><a href="#luecken">Fehlende Fähigkeiten</a><a href="#unterschiede">Technische Unterschiede</a><a href="#staerken">Stärken</a><a href="#laender">Nationale Länderregeln</a><a href="#grenzen">Grenzen</a><a href="#auswahl">Auswahl</a><a href="feature-matrix.html" hreflang="en" lang="en">English</a>
+  </nav>
+</header>
+<main>
+
+<section id="matrix">
+  <h2>1. Funktionsmatrix: Pololei und die fünf nächsten Alternativen</h2>
+  <div class="legend"><span><span class="s s-y">✓</span> dokumentiert vorhanden</span><span><span class="s s-t">T</span> teilweise / eingeschränkt oder optionales Modul</span><span><span class="s s-n">–</span> außerhalb des dokumentierten Funktionsumfangs</span><span><span class="s s-u">?</span> nicht ausreichend belegt (kein Nachweis des Gegenteils)</span><span><span class="s s-o">i</span> Hinweis</span></div>
+  <div class="cards" id="scores"></div>
+  <div class="bar"><input type="search" id="q1" placeholder="Fähigkeit suchen …" aria-label="Fähigkeit suchen">
+    <label><input type="checkbox" id="diff"> nur Zeilen, in denen Pololei nicht ✓ hat</label></div>
+  <div class="wrap"><table class="matrix" id="t1"></table></div>
+  <p class="src">Zählung = Anzahl der ✓ von <span id="rows"></span> Zeilen; sie sagt nichts über Qualität oder Feldumfang. Prowide Core, Validatoren und Spezialisten stehen in Abschnitt 2, weil ihr Schwerpunkt anders liegt. Quellen: <a href="https://github.com/NaluKit/pololei/blob/c527547eef69c66d5ade8e6116170d02fff388ec/README.md">Pololei</a>, <a href="https://github.com/arturmkrtchyan/iban4j/blob/f492609748cfcacfa743764f41cccc5021eea69a/README.md">iban4j</a>, <a href="https://github.com/marcwrobel/jbanking/blob/3b1d5a3ab82f5a5461d041e5786e69a63fe74607/README.md">jbanking</a>, <a href="https://github.com/SpeedBankingDe/iban-commons/blob/1d209394187e754c0738742ae89f722f388eba01/README.md">iban-commons</a>, <a href="https://github.com/barend/java-iban/blob/28741e184ca04897f7a912ef7f5d46392d81fa4c/README.md">java-iban</a>, <a href="https://github.com/NaluKit/iban4g/blob/f3de48f42b881d02eb5a15d35f29a82ef03ea827/README.md">iban4g</a>.</p>
+  <ul class="l"><li>Nationale Prüfziffern, IBAN-Erzeugung, BBAN-Felder, unveränderliche Wertobjekte und ein Kern ohne fremde Laufzeitabhängigkeiten sind <b>keine exklusiven</b> Pololei-Funktionen. Der Unterschied liegt in der Kombination und im API-Vertrag.</li><li>iban4g ist der Vorgänger von Pololei; seine README empfiehlt Pololei für neue Projekte.</li><li>iban-commons: Die README nennt 43 NCD-Ländercodes, die Releasequelle 1.8.14 enthält 30 Rechenzuordnungen und elf Durchreichzuordnungen (siehe Abschnitt 6).</li></ul>
+</section>
+
+<section id="weitere">
+  <h2>2. Weitere Bibliotheken und Werkzeuge</h2>
+  <div class="bar"><input type="search" id="q2" placeholder="Bibliothek oder Stichwort …" aria-label="Bibliothek suchen"></div>
+  <div class="wrap"><table id="t2"></table></div>
+</section>
+
+<section id="luecken">
+  <h2>3. Fehlende Fähigkeiten von Pololei – und ob sie dokumentiert ausgeschlossen sind</h2>
+  <p>Geprüft gegen README, API-Referenz und Fachleitfäden von Pololei 1.1.0. Die Einstufung stützt sich darauf, ob die Dokumentation eine Grenze oder einen Ausschluss ausdrücklich nennt – ein fehlender Eintrag ist keine Aussage, dass die Funktion geplant wäre.</p>
+  <div class="legend"><span><span class="s s-b">Bewusst</span> ausdrücklich ausgeschlossen, mit Begründung</span><span><span class="s s-o">Grenze</span> dokumentierte Grenze des Angebots</span><span><span class="s s-u">Offen</span> weder als Ziel noch als Ausschluss dokumentiert</span></div>
+  <div class="bar" id="chips"></div>
+  <div class="wrap"><table id="t3"></table></div>
+</section>
+
+<section id="unterschiede">
+  <h2>4. Bewusste technische Unterschiede</h2>
+  <p>Je nach Anwendung Vor- oder Nachteil.</p>
+  <div class="wrap"><table id="t4"></table></div>
+</section>
+
+<section id="staerken">
+  <h2>5. Belegte Stärken von Pololei</h2>
+  <div class="wrap"><table id="t5"></table></div>
+  <p><b>Gegenüber iban4j</b> sind Prüfung, Erzeugung, nationale Prüfziffern und EPC-Payloads gemeinsame Fähigkeiten. Pololei bietet zusätzlich das Creditor-Modul, GWT-RPC und den expliziten Status für nicht unterstützte nationale Prüfungen. Eine bestehende iban4j-Integration läuft weiter mit Java 11, während Pololei Java 21 verlangt. Ein vorhandener Migrationsleitfaden ist kein Nachweis unveränderter Feld- und Fehlersemantik.</p>
+</section>
+
+<section id="laender">
+  <h2>6. Nationale Länderregeln im Detail</h2>
+  <p>Abgleich des registrierten Angebots, kein Test der mathematischen Korrektheit: Pololeis dokumentierte Built-ins, die CountryRulesRegistry von iban4j 3.2.14 und die NationalCheckDigitCalculators-Factory von iban-commons 1.8.14. Die ersten 13 Länder ergeben zusammen mit MC/SM und SK <b>16</b> Pololei-Regeln; bei iban4j ergeben die 13 plus SK und NL <b>15</b>. In iban-commons sind 30 Ländercodes Rechenregeln und elf Durchreichregeln zugeordnet; die README-Angabe „43“ ist weder eine Zahl unabhängiger Algorithmen noch vollständig geprüfter Länder. Gemeinsamer Ländername bedeutet nicht denselben Algorithmus.</p>
+  <div class="wrap"><table id="t6"></table></div>
+</section>
+
+<section id="grenzen">
+  <h2>7. Weitere Grenzen und Einschränkungen des Vergleichs</h2>
+  <ul class="l"><li><b>Formal gültig ist nicht real:</b> Ein gültiger IBAN/BIC weist weder eine aktive Bank noch ein existierendes Konto oder dessen Inhaber nach.</li><li><b>Länderzahlen sind kein Qualitätsranking:</b> Pololeis 89 Registry-Einträge stehen anderen Zählweisen mit abhängigen Gebieten, alternativen Präfixen oder experimentellen Formaten gegenüber. Der tatsächliche Länder- und Regelbedarf entscheidet.</li><li><b>Begrenzte nationale Regeln:</b> 16 eingebaute Länder; für MK sind alphanumerische Fälle ausdrücklich eingeschränkt, Sonderfälle können NOT_SUPPORTED liefern.</li><li><b>Kein Zahlungsverkehrs-Framework:</b> Keine pain.001-/pain.008-Erzeugung, keine FinTS-/EBICS-Anbindung, keine Geschäftskalender.</li><li><b>Keine Messwerte:</b> Geschwindigkeit, Speicherverbrauch, vollständige Länder-Konformität und die Verfügbarkeit realer Konten wurden nicht gemessen. Die Aussagen über Fremdbibliotheken beruhen auf Dokumentation, POMs und gelesenen Release-Quellen; es wurden keine neuen Laufzeitproben ausgeführt.</li><li><b>Release und Entwicklung:</b> Die Aussagen gelten für Pololei 1.1.0. Der zusätzlich gelesene Entwicklungsstand enthält danach nur eine Änderung am OWASP-Update-Workflow. Entwicklungsnotizen anderer Projekte (etwa iban-commons 1.8.15) werden nicht dem veröffentlichten Release zugeschrieben.</li></ul>
+</section>
+
+<section id="auswahl">
+  <h2>8. Auswahl nach Einsatzfall</h2>
+  <div class="wrap"><table id="t8"></table></div>
+  <p class="src">Quellenbasierte Auswahlhilfe; Geschwindigkeit, Speicherverbrauch und vollständige Länder-Konformität wurden nicht gemessen.</p>
+</section>
+
+</main>
+<footer>
+  Ein <b>?</b> ist kein Nachweis, dass eine Funktion unmöglich ist; „nicht belegt“ heißt, dass die geprüften Quellen das Merkmal nicht nachweisen. Die Bibliotheken haben unterschiedliche Aufgaben (Wertmodell, Validator, Zahlungsdatei, QR-Ausgabe); der Vergleich bewertet nicht deren Qualität. Grundlage: Dokumentations- und Quellabgleich vom 29. November 2026 (ab 19:48 Uhr Europe/Berlin) mit festen GitHub-Revisionen und veröffentlichten Maven-Artefakten; Pololei 1.1.0, ergänzend Entwicklungsstand c527547.
+</footer>
+
+<script>
+const LIBS=["Pololei", "iban4j", "jbanking", "iban-commons", "java-iban", "iban4g"];
+const UI={"cap": "Fähigkeit", "all": "Alle", "thOther": ["Bibliothek", "Dokumentierte Fähigkeiten", "Bietet gegenüber Pololei zusätzlich", "Pololei bietet dokumentiert zusätzlich"], "thGaps": ["Fehlende Fähigkeit", "Wer bietet sie?", "Einstufung", "Begründung / Beleg"], "thDiff": ["Unterschied", "Pololei", "Alternative"], "thStr": ["Fähigkeit", "Was Pololei bietet", "Unterschied gegenüber Alternativen"], "thC": ["Land / Bereich", "Pololei 1.1.0", "iban4j 3.2.14", "iban-commons 1.8.14"], "thCh": ["Bedarf", "Passende Vorauswahl"]};
+const M=[["IBAN prüfen: Land, Länge, MOD 97", ["y"], ["y"], ["y"], ["y"], ["y"], ["y"]], ["Nationale BBAN-Maske je Land prüfen", ["y"], ["y"], ["y"], ["y"], ["n", "bewusst nicht geprüft"], ["y"]], ["IBAN aus Komponenten erzeugen", ["y"], ["y"], ["y"], ["y"], ["y", "Land + BBAN"], ["y"]], ["Zufalls-IBAN erzeugen", ["y"], ["y"], ["y"], ["y"], ["n"], ["y"]], ["BIC prüfen und zerlegen", ["y"], ["y"], ["y"], ["y"], ["n"], ["y"]], ["BBAN-Felder (Bank, Filiale, Konto, …)", ["y"], ["y"], ["y"], ["y"], ["t", "Bank/Filiale"], ["y"]], ["Nationale Prüfziffern rechnerisch prüfen", ["y", "16 Regeln"], ["y", "15 Regeln"], ["n", "nur Feld auslesen"], ["t", "Rechenregeln; elf Durchreichregeln prüfen nicht"], ["n", "ausdrücklich ausgeschlossen"], ["u", "nicht von iban4j ableiten"]], ["Nationale Prüfung pro Validator-Instanz konfigurierbar", ["y"], ["t", "globale Registry"], ["n", "keine nationale Prüfung"], ["t", "globale Konfiguration"], ["n", "keine nationale Prüfung"], ["u"]], ["Status „nationale Prüfung nicht unterstützt“ getrennt vom Fehler", ["y", "NOT_SUPPORTED"], ["u", "kein gleichwertiger Vertrag belegt"], ["n", "keine nationale Prüfung"], ["u", "kein Vier-Status-Vertrag belegt"], ["n", "keine nationale Prüfung"], ["u"]], ["Fehlerdetails ohne Exception (Code, Position, erwartete Länge)", ["y"], ["t", "typisierte Exceptions"], ["n", "primär Boolean/Exception"], ["t", "Fehler-Enums in Exceptions; Resultklassen intern"], ["n", "primär Exception"], ["n", "primär Boolean/Exception"]], ["Parsen ohne Exception (Optional)", ["y"], ["u"], ["u"], ["y"], ["u"], ["u"]], ["Unveränderliche Wertobjekte", ["y"], ["u", "Objekte und Builder"], ["y"], ["y"], ["y"], ["u", "Objekte und Builder"]], ["SEPA Creditor Identifier prüfen, zerlegen, erzeugen", ["y", "optionales Modul"], ["u"], ["y"], ["u"], ["n"], ["u"]], ["EPC069-12-Payload (GiroCode-Text)", ["y", "optionales Modul"], ["y"], ["u"], ["u"], ["n"], ["u"]], ["GWT-Unterstützung", ["y", "inkl. GWT-RPC"], ["u"], ["u"], ["u"], ["u"], ["y", "auch J2CL dokumentiert"]], ["Bankverzeichnis, IBAN → BIC", ["n"], ["n"], ["u"], ["t", "optionales Bankdatenmodul"], ["n"], ["u"]], ["Deutsche Kontoprüfverfahren nach BLZ", ["n"], ["n"], ["n"], ["t", "separates Modul"], ["n"], ["u"]], ["Kern ohne fremde Laufzeitabhängigkeiten", ["y"], ["y"], ["y"], ["y"], ["y"], ["t", "GWT/J2CL-Abhängigkeiten separat"]], ["Fertige Bean-Validation-Annotationen", ["n", "nicht im Modulangebot"], ["u"], ["u"], ["t", "optionales Modul"], ["u"], ["u"]], ["Java-Basis (Hinweis)", ["o", "21"], ["o", "11"], ["o", "8"], ["o", "Kern 8; Validation-Modul 11"], ["o", "8"], ["o", "11"]]];
+const OTHER=[["Prowide Core", "https://github.com/prowide/prowide-core", "IBAN/BIC-Wertklassen, Validierung, konfigurierbare BBAN-Strukturen", "SWIFT-FIN-Nachrichten als Hauptzweck; Konstruktion eines IBAN-Objekts ersetzt dessen Validierung nicht", "Gläubigerkennung, EPC-Payload, GWT und nationale Prüfmodi (bei Prowide nicht belegt)"], ["Apache Commons Validator", "https://github.com/apache/commons-validator", "IBAN-Länge, Länderregex, MOD 97; Prüfzifferberechnung separat", "Breite allgemeine Validierungsbibliothek für viele weitere Datentypen", "IBAN-Erzeugung, BBAN-Felder, BIC-Zerlegung, strukturierte Fehler, Gläubigerkennung, EPC-Payload"], ["Hibernate Validator", "https://github.com/hibernate/hibernate-validator", "@IBAN in Bean Validation: Land/Länge und MOD 97; null erfüllt @IBAN", "Fertige Annotation im Bean-Validation-Rahmen", "Länderspezifische BBAN-Maske, nationale Prüfziffern, BBAN-Felder, Erzeugung"], ["bank-account-validator", "https://gitlab.com/schegge-projects/bank-account-validator", "Jakarta-IBAN/BIC-Annotationen, Prüfmodi, DACH-Bankdienste", "Bankbekanntheit für Deutschland, Österreich, Schweiz; ServiceLoader-Erweiterung", "Nationale Prüfziffern, BBAN-Felder, Erzeugung, GWT, Gläubigerkennung, EPC-Payload"], ["easyKonto Lokal", "https://www.easykonto.de/java-bibliothek/", "Kommerzielle lokale Java-Bibliothek: IBAN, nationale Kontoprüfung, Bankdaten, BIC-Auflösung (Herstellerangaben)", "Bankdaten und BIC-Auflösung; kein eigener Binärtest, Funktionsumfang nur nach Herstellerangabe", "Quelloffen (Apache-2.0) ohne Lizenzschlüssel; GWT, Gläubigerkennung, EPC-Payload"], ["HBCI4Java", "https://github.com/hbci4j/hbci4java", "FinTS, TAN, SEPA-Aufträge; IBAN-Hilfen, Bankdaten, deutsche Kontoprüfverfahren", "Bankzugriff über FinTS, Bankdaten, Kontoprüfung nach deutschen Verfahren", "Kleiner Kern ohne Bankingstack; Registry-basierte IBAN-Prüfung mit Felder-API (bei HBCI4Java nicht belegt), GWT, Gläubigerkennung, EPC"], ["bank4j", "https://github.com/inisos/bank4j", "pain.001-Überweisungsdateien, IBAN/BIC-Annotationen auf Basis von iban4j", "ISO-20022-Zahlungsdateien", "Eigene Prüf- und Feld-API, strukturierte Fehler, nationale Prüfmodi, Gläubigerkennung, GWT"], ["jSEPA", "https://github.com/OpenKnowledgeHub/jSEPA", "SEPA-Überweisungs- und Lastschrift-XML; IBAN-Prüfung über Commons Validator", "SEPA-Zahlungs-XML", "Eigenes IBAN/BIC-Wertmodell, Gläubigerkennungsprüfung (bei jSEPA nur ein Feld im Modell belegt), EPC-Payload, GWT"], ["epc-qr", "https://github.com/jomu78/epc-qr", "EPC/GiroCode-Builder mit Bildausgabe über ZXing", "QR-Bildausgabe", "IBAN/BIC-Wertmodell, Prüfung, Gläubigerkennung, GWT (Pololei liefert nur den Payload-Text)"], ["qrsct", "https://github.com/deltatree/qrsct", "EPC/SCT-Payload; Beispiel rendert mit externer QR-Bibliothek", "Kleiner Payload-Spezialist", "IBAN/BIC-Wertmodell und Prüfung; aktuelle Pflege (qrsct: letzter geprüfter Commit 2018)"], ["Swiss QR Bill", "https://github.com/manuelbl/SwissQRBill", "Schweizer QR-Rechnung mit PDF/SVG/PNG und Decoder", "Schweizer Standard, Bildausgabe, Parsing", "EPC069-12, SEPA Creditor Identifier, allgemeines IBAN/BIC-Modell, GWT"], ["jDTAUS ISO-13616", "https://repo.maven.apache.org/maven2/org/jdtaus/ISO-13616/", "IBAN-Parsing, Formate, Prüfziffern, BBAN-Komposition; Registry-Stand 78 (2017)", "Historischer Funktionsumfang; Java-5-Ziel", "Registry Release 103, aktuelle Pflege, BIC, nationale Regeln, GWT"], ["iban-validator (jakaarl)", "https://github.com/jakaarl/iban-validator", "Kleiner IBAN-Validator mit SPI; Standard nur Basisformatprüfung", "Erweiterbarkeit über SPI; Java-6-Ziel", "Länderspezifische Masken, nationale Regeln, BBAN-Felder, Erzeugung (eine fertige Ländersuite ist bei iban-validator nicht belegt)"], ["iban-api-java", "https://github.com/maiksd/iban-api-java", "IBAN-Erzeugung und -Prüfung, historische deutsche Bankregeln, Bankdaten Juni 2014", "Historische deutsche Bankregeln und BIC-Ableitung", "Aktuelle Registry, BIC-Prüfung, nationale Prüfmodi, GWT, Gläubigerkennung, EPC"], ["iban5j", "https://github.com/goxr3plus/iban5j", "Fork von iban4j mit IBAN/BIC und Builder; letzter geprüfter Commit 2019", "Kein Funktionsvorsprung gegenüber iban4j belegt", "Aktuelle Pflege, Registry Release 103, nationale Prüfmodi, GWT, Gläubigerkennung, EPC"]];
+const CAT={"b": ["Bewusst", "s-b"], "g": ["Grenze", "s-o"], "o": ["Offen", "s-u"]};
+const G=[["Bankverzeichnis, IBAN → BIC-Auflösung", "iban-commons (Bankdatenmodul), bank-account-validator, easyKonto Lokal, HBCI4Java", "o", "Nicht enthalten und weder als Ziel noch als Ausschluss dokumentiert. Ein formal gültiger IBAN/BIC weist weder eine aktive Bank noch ein existierendes Konto nach."], ["Deutsche Kontoprüfverfahren nach BLZ", "iban-commons (de-checkdigit), HBCI4Java, easyKonto Lokal", "o", "Keine eingebaute DE-Regel. Eigene NationalCheck-Regeln lassen sich ergänzen, müssen aber selbst entwickelt und gepflegt werden."], ["Weitere nationale Prüfziffernregeln (AL, AO, EE, HU, MZ, TL, XK, FR-basierte Länder)", "iban-commons", "g", "16 eingebaute Länder (docs/national-checks.md). Länder ohne Regel liefern bei IF_SUPPORTED NOT_SUPPORTED, bei REQUIRED einen Fehler."], ["Allgemeine niederländische Elfproef", "iban4j", "b", "docs/national-checks.md: Seit 2020 dürfen niederländische Banken IBANs ausgeben, bei denen die letzten zehn Ziffern nicht separat stehen; die Regel würde gültige IBANs ablehnen. Pololei liefert NOT_SUPPORTED."], ["Java 8 oder 11", "jbanking, iban-commons, java-iban (8); iban4j, iban4g (11)", "g", "README: Java 21 oder neuer; für GWT 2.13. Ein Backport ist nicht dokumentiert."], ["QR-Bild oder PDF für EPC-Payloads", "epc-qr (ZXing)", "g", "pololei-epc erzeugt den Payload-Text. Für PNG, SVG oder PDF ist eine externe QR-/Ausgabebibliothek nötig."], ["Schweizer QR-Rechnung", "Swiss QR Bill", "o", "Nicht enthalten; anderer Standard als EPC069-12."], ["SEPA-Zahlungsdateien (pain.001, pain.008)", "bank4j, jSEPA", "o", "Nicht enthalten; Pololei ist kein Zahlungsverkehrs-Framework."], ["FinTS-/HBCI-Anbindung", "HBCI4Java", "o", "Nicht enthalten."], ["SWIFT-FIN-Nachrichten", "Prowide Core", "o", "Nicht enthalten."], ["Geschäftskalender, Währungen, Länderklassifikation", "jbanking", "o", "Nicht enthalten."], ["Fertige Bean-Validation-Annotationen", "Hibernate Validator, iban-commons (Validation-Modul), bank-account-validator, bank4j", "o", "Im dokumentierten Modulangebot nicht enthalten. Eine eigene Adapterintegration ist möglich."], ["Nationale Gläubigerkennungs-Formate über Deutschland hinaus", "—", "g", "Allgemeine Struktur und MOD 97 für SEPA-Länder; eine spezielle nationale Längenprüfung ist nur für Deutschland dokumentiert. Formale Erzeugung ist keine behördliche Vergabe."], ["Kontoinhaberprüfung", "—", "o", "Nicht enthalten."], ["J2CL", "iban4g", "o", "Für Pololei 1.1.0 wird keine separate J2CL-Zusage abgeleitet; iban4g dokumentiert GWT und J2CL."]];
+const DIFFS=[["Java-Basis", "Java 21", "iban4j und iban4g: 11; jbanking und java-iban: 8; iban-commons Kern: 8, Validation-Modul 11."], ["Konfiguration nationaler Regeln", "Pro unveränderlicher Validator-Instanz; keine globale Registrierung.", "iban4j: globale Länderregel-Registry; iban-commons: globale IbanConfig, vor der ersten Verwendung festzulegen."], ["Zuschnitt der BBAN-Felder", "Folgt dem SWIFT-IBAN-Registry; Positionen werden nach ihrer Bedeutung benannt.", "iban4j liefert für AL, PL, SI, FI, BY, SC, HU und TR andere Werte (Migrationsleitfaden iban4j)."], ["Nationale Prüfung ohne passende Regel", "IF_SUPPORTED meldet NOT_SUPPORTED, REQUIRED lehnt ab.", "iban-commons: der NoOp-Rechner übernimmt den vorhandenen Wert; der nationale Teilcheck gelingt dadurch bei passender Struktur stets."], ["Eingabeformat", "parse akzeptiert elektronische und Druckform, Leerzeichen und Kleinschreibung; strikt mit IbanFormat.", "iban4j: valueOf erwartet die elektronische Form in Großbuchstaben."], ["Fremde Laufzeitabhängigkeiten", "Keine in Kern, Creditor und EPC; GWT benötigt die vom Anwender bereitgestellte GWT-Laufzeit.", "iban4g: GWT-/J2CL-Abhängigkeiten separat; Zusatzmodule von iban-commons separat beurteilen."]];
+const STR=[["Abgestufte Prüfergebnisse", "parse, tryParse, isValid und validate; Fehlercode, Position, erwartete Länge und Zeichenklasse. Nationale Prüfungen melden PASSED, FAILED, NOT_SUPPORTED oder NOT_PERFORMED.", "iban4j, jbanking und java-iban liefern primär Boolean oder Exceptions; bei iban-commons sind die Resultklassen intern."], ["Konfiguration pro Validator", "Unveränderliche IbanValidator-Instanzen mit OFF, IF_SUPPORTED, REQUIRED und eigenen Regeln.", "Globale Registry (iban4j) oder globale Konfiguration (iban-commons)."], ["BBAN als fachliche Struktur", "Bank, Filiale, nationales Konto und weitere Felder; accountNumber() und field(ACCOUNT_NUMBER) haben bewusst unterschiedliche Verträge.", "Felder gibt es auch bei iban4j, jbanking und iban-commons; Zuschnitt und Semantik weichen je Land ab."], ["JVM und Browser", "Kern, Creditor und EPC sind in GWT nutzbar; GWT-RPC-Serializer sind enthalten.", "Bei iban4j, jbanking und iban-commons nicht belegt; iban4g (Vorgänger) dokumentiert GWT und J2CL."], ["Herkunft der Länderdaten", "89 Registry-Länder, SWIFT Release 103, erzeugte Java-Daten und ein an den Hash der Quelldatei gebundener Generator.", "Länderzahlen anderer Projekte zählen abhängige Gebiete, alternative Präfixe oder experimentelle Formate mit; eine Zahl ist kein Qualitätsranking."], ["Gläubigerkennung und EPC im selben Projekt", "Optionale Module pololei-creditor und pololei-epc ohne fremde Laufzeitpakete.", "Gläubigerkennung bietet jbanking, EPC-Payloads bieten iban4j, epc-qr und qrsct."]];
+const CTRY=[["BA, BE, ES, FI, FR, IT, ME, MK, NO, PT, RS, SI, TN", "Rechenregel", "Rechenregel", "Rechenregel"], ["MC, SM", "Rechenregel", "Keine eingebaute Regel in der Registry", "Rechenregel"], ["SK", "Rechenregel", "Rechenregel", "Keine Zuordnung in der geprüften NCD-Factory"], ["NL", "Bewusst keine allgemeine Elfproef", "NL-Regel", "Keine Zuordnung in der geprüften NCD-Factory"], ["AL, AO, EE, HU, MZ, TL, XK", "Keine eingebaute Regel", "Keine eingebaute Regel", "Rechenregel"], ["DJ, BF, BJ, CF, CM, GQ, KM, SN", "Keine eingebaute Regel", "Keine eingebaute Regel", "FR-basierte Rechenregel"], ["CG, CI, FO, GW, MG, ML, MR, NE, SE, TD, TR", "Keine eingebaute Regel", "Keine eingebaute Regel", "Durchreichregel, keine materielle NCD-Prüfung"], ["DE mit BLZ-abhängigem Verfahren", "Keine eingebaute Regel", "Keine eingebaute Regel", "Separates iban-commons-de-checkdigit"]];
+const CHOICE=[["Gemeinsame Java-/GWT-Logik, Gläubigerkennung und EPC", "Pololei; bestehende iban4g-Projekte anhand des Migrationsleitfadens beurteilen."], ["Bestehende Java-11-Anwendung mit iban4j-Buildern", "iban4j weiter prüfen; Java- und API-Migration zu Pololei gesondert kalkulieren."], ["Java 8/Android, Bankdaten oder deutsche Kontoprüfung", "iban-commons mit den benötigten Zusatzmodulen; Release- und Konfigurationsgrenzen beachten."], ["Geschäftskalender, Währungen und Gläubigerkennungen", "jbanking"], ["Kleiner IBAN-Domänentyp ohne nationale Maskenprüfung", "java-iban"], ["Einfache IBAN-Formularprüfung in einem bestehenden Framework", "Commons Validator, Hibernate Validator oder bank-account-validator, je nach benötigter Prüftiefe."], ["SWIFT-FIN-Nachrichten", "Prowide Core"], ["Bankdaten und nationale Kontoprüfung mit kommerzieller Pflege", "easyKonto Lokal; Lizenz- und Datenumfang prüfen."], ["SEPA-Zahlungsdateien oder FinTS", "bank4j bzw. jSEPA; bei direktem FinTS-Zugriff HBCI4Java."], ["EPC mit Bildausgabe", "epc-qr; für reine Payloads auch Pololei, iban4j oder qrsct."], ["Schweizer QR-Rechnungen", "Swiss QR Bill"]];
+
+const SYM={y:"✓",t:"T",n:"–",u:"?",o:"i"};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function cell(c){const [k,n]=c;return `<td><span class="s s-${k}">${SYM[k]}</span>${n?`<span class="note">${esc(n)}</span>`:""}</td>`}
+function renderMatrix(){
+  const q=document.getElementById("q1").value.toLowerCase(),d=document.getElementById("diff").checked;
+  let h=`<thead><tr><th>${UI.cap}</th>${LIBS.map((l,i)=>`<th${i?"":' class="pan"'}>${l}</th>`).join("")}</tr></thead><tbody>`;
+  M.forEach(r=>{
+    if(q&&!r[0].toLowerCase().includes(q))return;
+    if(d&&r[1][0]==="y")return;
+    h+=`<tr><th>${esc(r[0])}</th>${r.slice(1).map((c,i)=>cell(c).replace("<td",i?"<td":'<td class="pan"')).join("")}</tr>`;
+  });
+  document.getElementById("t1").innerHTML=h+"</tbody>";
+}
+function scores(){
+  document.getElementById("rows").textContent=M.length;
+  document.getElementById("scores").innerHTML=LIBS.map((l,i)=>{
+    const y=M.filter(r=>r[i+1][0]==="y").length,t=M.filter(r=>r[i+1][0]==="t").length;
+    return `<div class="card"><span class="lib">${l}</span><b>${y} ✓ <small style="font-size:.9rem;font-weight:400;color:var(--muted)">+ ${t} T</small></b><div class="meter"><i style="width:${y/M.length*100}%"></i></div></div>`}).join("");
+}
+function renderOther(){
+  const q=document.getElementById("q2").value.toLowerCase();
+  let h="<thead><tr>"+UI.thOther.map(t=>`<th>${t}</th>`).join("")+"</tr></thead><tbody>";
+  OTHER.forEach(r=>{if(q&&!r.join(" ").toLowerCase().includes(q))return;
+    h+=`<tr><th><a href="${r[1]}">${esc(r[0])}</a></th><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`});
+  document.getElementById("t2").innerHTML=h+"</tbody>";
+}
+let cat="all";
+function renderGaps(){
+  let h="<thead><tr>"+UI.thGaps.map(t=>`<th>${t}</th>`).join("")+"</tr></thead><tbody>";
+  G.forEach(r=>{if(cat!=="all"&&r[2]!==cat)return;
+    h+=`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td><span class="s ${CAT[r[2]][1]}">${CAT[r[2]][0]}</span></td><td>${esc(r[3])}</td></tr>`});
+  document.getElementById("t3").innerHTML=h+"</tbody>";
+}
+function chips(){
+  const el=document.getElementById("chips"),opts=[["all",UI.all+" ("+G.length+")"],...Object.entries(CAT).map(([k,v])=>[k,v[0]+" ("+G.filter(g=>g[2]===k).length+")"])];
+  el.innerHTML=opts.map(([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===cat}">${l}</button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=b.dataset.k;chips();renderGaps()});
+}
+function simple(id,head,rows){
+  document.getElementById(id).innerHTML=`<thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><th>${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+}
+simple("t4",UI.thDiff,DIFFS);
+simple("t5",UI.thStr,STR);
+simple("t6",UI.thC,CTRY);
+simple("t8",UI.thCh,CHOICE);
+["q1","diff"].forEach(i=>document.getElementById(i).addEventListener("input",renderMatrix));
+document.getElementById("q2").addEventListener("input",renderOther);
+renderMatrix();scores();renderOther();chips();renderGaps();
+</script>
+</body>
+</html>

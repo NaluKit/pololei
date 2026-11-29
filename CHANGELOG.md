@@ -8,6 +8,13 @@ reference in `docs/api/<version>.md`.
 
 ### Added
 
+- Library comparison of pololei 1.1.0 with 20 Java IBAN/BIC libraries (iban4j, jbanking, iban-commons,
+  java-iban, iban4g, Prowide Core and others): `docs/library-comparison/index.html` (German) and
+  `feature-matrix.html` (English) with a feature matrix, the capabilities pololei lacks, technical differences,
+  national country rules and a selection guide; the website has the page `library-comparison.html`, linked in the
+  documentation navigation and the sitemap. It compares documentation and release sources of 29 November 2026
+  and contains no measurements. The written comparison (German) is `Comparsion.md`, with the inventory, the
+  feature matrix and the sources and method in `docs/library-comparison/*.md`.
 - The workflow `update-owasp-image.yaml` keeps the digest of the OWASP database image in `build.yaml`
   current: every night it runs `scripts/ci/update-owasp-image.sh --apply` and proposes a new digest as a
   pull request to `dev`, so the diff is reviewed and the `owasp` job (age check and scan) runs on it
