@@ -6,6 +6,14 @@ reference in `docs/api/<version>.md`.
 
 ## [Unreleased]
 
+### Added
+
+- The workflow `update-owasp-image.yaml` keeps the digest of the OWASP database image in `build.yaml`
+  current: every night it runs `scripts/ci/update-owasp-image.sh --apply` and proposes a new digest as a
+  pull request to `dev`, so the diff is reviewed and the `owasp` job (age check and scan) runs on it
+  before it is merged. For the build to start on that pull request, store a token as the secret
+  `OWASP_IMAGE_UPDATE_TOKEN`.
+
 ## [1.1.0] - 2026-11-29
 
 See the [API reference for 1.1.0](docs/api/1.1.0.md). This release adds release evidence (test evidence, release preparation script) and more public test data; the library API is unchanged compared with 1.0.0.

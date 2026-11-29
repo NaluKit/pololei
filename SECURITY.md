@@ -22,7 +22,11 @@ particular:
 - EPC QR code payloads: values must not be able to add or shift lines of the payload.
 
 pololei has no runtime dependencies; `pololei-gwt` uses the `gwt-user` version of the application.
-The build is checked with OWASP Dependency-Check in every CI build.
+The build is checked with OWASP Dependency-Check in every CI build. The scan uses a database image
+that is pinned by digest, and the build fails if its vulnerability data is older than 14 days. The
+workflow `update-owasp-image.yaml` proposes the digest of the current image every night as a pull
+request to `dev`; it changes nothing by itself, so the new digest is reviewed and checked by the
+build before it is merged.
 
 ## How releases are built
 
