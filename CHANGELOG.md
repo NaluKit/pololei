@@ -14,14 +14,14 @@ reference in `docs/api/<version>.md`.
   The archive and the SBOMs carry a build provenance attestation. See `SECURITY.md`.
 - `scripts/release/prepare-release.sh` makes the mechanical changes of a release (version, supported line in
   `SECURITY.md`, `CHANGELOG.md` section, API reference, README versions) and runs `check-release.sh`.
+- The public identifier corpus has 59 more IBANs from Commons Validator, iban4j and ibantools (Apache-2.0 and
+  MIT test files, commit-pinned, with their license texts). Only values with an upstream statement are taken.
+  The expected results come from the IBAN registry and an independent check, not from pololei.
+- Tests of random IBANs with a fixed bank for NO (banks `8601` and `0000`) and SK (bank `1200`): the bank code
+  is kept, the same seed gives the same IBAN, and an IBAN with damaged national check digits is rejected.
 
 ### Changed
 
-- The public identifier corpus has 59 more IBANs from Commons Validator, iban4j and ibantools (Apache-2.0 and MIT
-  test files, commit-pinned, with license texts). Only values with an upstream statement are taken; the
-  expected results come from the registry and an independent check. The tests of random IBANs with a fixed
-  bank now also cover NO (banks `8601` and `0000`) and SK (bank `1200`): bank code kept, same seed same
-  IBAN, and national check digits valid or rejected after damage.
 - The CI uploads the test reports of every run, not only of failed ones, and records the tool versions. The
   release dry-run checks the SBOMs, and the new job `ci-scripts` runs the script tests on every build and
   must succeed before a deploy.
