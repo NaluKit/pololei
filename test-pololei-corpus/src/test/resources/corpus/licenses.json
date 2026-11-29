@@ -48,5 +48,15 @@
     "file": "licenses/sepa_rator-LICENSE.txt",
     "source": "https://raw.githubusercontent.com/AdVitam/sepa_rator/1d6e9cae16172b108dca14b59cbaff6edc7b5754/LICENSE.txt",
     "sha256": "4a4d724c0d918a5be82c435a3b08878ef24b17353244fa008ca2d1e25609b52d"
+  },
+  {
+    "file": "licenses/iban4j-LICENSE.txt",
+    "source": "https://raw.githubusercontent.com/arturmkrtchyan/iban4j/f492609748cfcacfa743764f41cccc5021eea69a/LICENSE.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "file": "licenses/ibantools-LICENSE.MIT",
+    "source": "https://raw.githubusercontent.com/simplify/ibantools/d42c8af6f6dd8ee29033bc98cc41baf8323b0744/LICENSE.MIT",
+    "sha256": "2742df4a1aa0c67d1281f09dc2dffae8b429e69878cf22e1f377be94e04fb756"
   }
 ]

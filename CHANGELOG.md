@@ -17,6 +17,11 @@ reference in `docs/api/<version>.md`.
 
 ### Changed
 
+- The public identifier corpus has 59 more IBANs from Commons Validator, iban4j and ibantools (Apache-2.0 and MIT
+  test files, commit-pinned, with license texts). Only values with an upstream statement are taken; the
+  expected results come from the registry and an independent check. The tests of random IBANs with a fixed
+  bank now also cover NO (banks `8601` and `0000`) and SK (bank `1200`): bank code kept, same seed same
+  IBAN, and national check digits valid or rejected after damage.
 - The CI uploads the test reports of every run, not only of failed ones, and records the tool versions. The
   release dry-run checks the SBOMs, and the new job `ci-scripts` runs the script tests on every build and
   must succeed before a deploy.

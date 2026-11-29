@@ -1164,3 +1164,62 @@ sepa_rator/spec/validator_spec.rb	198	IBAN	valid	DE87200500001234567890	VALID	VA
 sepa_rator/spec/validator_spec.rb	202	IBAN	invalid	DE22500500009876543210	INVALID_CHECK_DIGITS	INVALID_CHECK_DIGITS	
 sepa_rator/spec/validator_spec.rb	206	IBAN	invalid	de87200500001234567890	VALID	VALID/NOT_SUPPORTED	pololei accepts lower case letters and normalizes them to upper case; sepa_rator rejects them on purpose for SEPA XML files ('must be uppercase with no spaces', line 80)
 sepa_rator/spec/validator_spec.rb	210	IBAN	invalid	DE87 2005 0000 1234 5678 90	VALID	VALID/NOT_SUPPORTED	pololei accepts the print format with spaces; sepa_rator rejects whitespace on purpose for SEPA XML files ('must be uppercase with no spaces', line 80)
+ibantools/test/ibantools_test.js	214	IBAN	valid	BA391990440001200279	VALID	VALID/PASSED	
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	50	IBAN	national-invalid	BA551290079401028594	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	38	IBAN	national-invalid	BE19539007557034	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java	101	IBAN	valid	BE62510007547061	VALID	VALID/PASSED	
+commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java	108	IBAN	valid	CH3900700115201849173	VALID	VALID/NOT_SUPPORTED	
+ibantools/test/ibantools_test.js	316	IBAN	valid	CH4431999123000889012	VALID	VALID/NOT_SUPPORTED	
+ibantools/test/ibantools_test.js	37	IBAN	valid	CR25010200009074883572	VALID	VALID/NOT_SUPPORTED	
+ibantools/test/ibantools_test.js	757	IBAN	valid	DE75512108001245126199	VALID	VALID/NOT_SUPPORTED	
+iban4j/src/test/java/org/iban4j/TestDataHelper.java	182	IBAN	valid	DJ9400010000000154001100106	VALID	VALID/NOT_SUPPORTED	
+ibantools/test/ibantools_test.js	247	IBAN	valid	EE443300338400100007	VALID	VALID/NOT_SUPPORTED	
+ibantools/test/ibantools_test.js	253	IBAN	valid	EE901700017000000006	VALID	VALID/NOT_SUPPORTED	
+ibantools/test/ibantools_test.js	256	IBAN	valid	EE975500000550008329	VALID	VALID/NOT_SUPPORTED	
+iban4j/src/test/java/org/iban4j/TestDataHelper.java	769	IBAN	valid	ES4000495525592810597769	VALID	VALID/PASSED	
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	65	IBAN	national-invalid	ES4221000418450200061332	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+ibantools/test/ibantools_test.js	46	IBAN	valid	ES4901825500610201630983	VALID	VALID/PASSED	
+ibantools/test/ibantools_test.js	816	IBAN	valid	ES6000491500051234567892	VALID	VALID/PASSED	
+commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java	118	IBAN	valid	ES8023100001180000012345	VALID	VALID/PASSED	
+ibantools/test/ibantools_test.js	49	IBAN	national-invalid	ES8350210036679521296135	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+ibantools/test/ibantools_test.js	268	IBAN	valid	FI0488000710574083	VALID	VALID/PASSED	
+ibantools/test/ibantools_test.js	265	IBAN	valid	FI6879826661004681	VALID	INVALID_NATIONAL_CHECK_DIGITS	ibantools states the IBAN valid; its FI national check digits fail (independent check: FAILED), the international rules accept it
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	77	IBAN	national-invalid	FI9112345600000786	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+ibantools/test/ibantools_test.js	274	IBAN	valid	FR22200410100505QZABCMGEF65	VALID	VALID/PASSED	
+ibantools/test/ibantools_test.js	707	IBAN	valid	FR3330002005500000157841Z25	VALID	VALID/PASSED	
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	89	IBAN	national-invalid	FR6020041010050500013M52606	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+iban4j/src/test/java/org/iban4j/IbanUtilCountryRulesTest.java	57	IBAN	valid	GB82WEST12345698765432	VALID	VALID/NOT_SUPPORTED	
+ibantools/test/ibantools_test.js	289	IBAN	valid	HU43100320000122032850002447	VALID	VALID/NOT_SUPPORTED	
+ibantools/test/ibantools_test.js	286	IBAN	valid	HU51100320000122013950000249	VALID	VALID/NOT_SUPPORTED	
+ibantools/test/ibantools_test.js	292	IBAN	valid	HU90100320000160120200000000	VALID	VALID/NOT_SUPPORTED	
+iban4j/src/test/java/org/iban4j/countryrules/NationalCheckDigitAlgorithmTest.java	108	IBAN	valid	IT17X05428111010A0000123456	VALID	VALID/PASSED	
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	101	IBAN	national-invalid	IT33X0542811101000000123457	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+iban4j/src/test/java/org/iban4j/countryrules/NationalCheckDigitAlgorithmTest.java	105	IBAN	national-invalid	IT56H05428111010A0000123456	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+ibantools/test/ibantools_test.js	226	IBAN	valid	ME25907000000005800138	VALID	VALID/PASSED	
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	125	IBAN	national-invalid	ME58505000012345678551	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+ibantools/test/ibantools_test.js	220	IBAN	valid	MK07500120050057453	VALID	VALID/PASSED	
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	113	IBAN	national-invalid	MK40250120000058584	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+ibantools/test/ibantools_test.js	169	IBAN	valid	NI79BAMC00000000000003123123	VALID	VALID/NOT_SUPPORTED	
+ibantools/test/ibantools_test.js	304	IBAN	valid	NL08INGB0000000555	VALID	VALID/NOT_SUPPORTED	
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	137	IBAN	national-invalid	NL26ABNA0417164500	VALID	VALID/NOT_SUPPORTED	iban4j rejects the IBAN with a national rule; pololei has no national check for NL (NOT_SUPPORTED), so the international rules decide and accept it
+commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java	150	IBAN	valid	NL39RABO0300065264	VALID	VALID/NOT_SUPPORTED	
+ibantools/test/ibantools_test.js	22	IBAN	valid	NL50PSTB0000054322	VALID	VALID/NOT_SUPPORTED	
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	149	IBAN	national-invalid	NO5086011117945	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+iban4j/src/test/java/org/iban4j/TestDataHelper.java	1049	IBAN	valid	OM040280000012345678901	VALID	VALID/NOT_SUPPORTED	
+ibantools/test/ibantools_test.js	205	IBAN	valid	PL10105000997603123456789123	VALID	VALID/NOT_SUPPORTED	
+commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java	154	IBAN	valid	PL27114020040000300201355387	VALID	VALID/NOT_SUPPORTED	
+commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java	155	IBAN	valid	PL60102010260000042270201111	VALID	VALID/NOT_SUPPORTED	
+ibantools/test/ibantools_test.js	232	IBAN	valid	PT50000405010020500101441	VALID	VALID/PASSED	
+ibantools/test/ibantools_test.js	229	IBAN	valid	PT50002600000524218600185	VALID	VALID/PASSED	
+iban4j/src/test/java/org/iban4j/IbanUtilCountryRulesTest.java	29	IBAN	national-invalid	PT52000201231234567850154	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	173	IBAN	national-invalid	RS67260005601001611579	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+ibantools/test/ibantools_test.js	190	IBAN	valid	SC52BAHL01031234567890123456USD	VALID	VALID/NOT_SUPPORTED	
+iban4j/src/test/java/org/iban4j/TestDataHelper.java	667	IBAN	valid	SD3529000000123456	VALID	VALID/NOT_SUPPORTED	
+commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java	165	IBAN	valid	SE3550000000054910000003	VALID	VALID/NOT_SUPPORTED	
+ibantools/test/ibantools_test.js	238	IBAN	valid	SI56051008000032875	VALID	VALID/PASSED	
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	198	IBAN	national-invalid	SI72191000000123538	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	186	IBAN	national-invalid	SK4712000000198742637641	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+ibantools/test/ibantools_test.js	202	IBAN	valid	SO061000001123123456789	VALID	VALID/NOT_SUPPORTED	
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	210	IBAN	national-invalid	TN1110006035183598478531	VALID	INVALID_NATIONAL_CHECK_DIGITS	
+commons-validator/src/test/resources/org/apache/commons/validator/routines/checkdigit/IBANtests.txt	101	IBAN	valid	PT50 0002 0000 0163 0993 1035 5	VALID	VALID/PASSED	
+commons-validator/src/test/resources/org/apache/commons/validator/routines/checkdigit/IBANtests.txt	105	IBAN	valid	FR76 3000 7000 1100 0997 0004 942	VALID	VALID/PASSED	
