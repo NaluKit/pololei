@@ -32,7 +32,10 @@
 #     fails for a manual check
 #   - assets with other names fail the run
 # Fails also if the tag points to another commit than EXPECTED_COMMIT. The upload order is: build
-# artifacts, SHA256SUMS, report, SCAN-SHA256SUMS.
+# artifacts, SHA256SUMS, report, SCAN-SHA256SUMS, test evidence, SHA256SUMS-test-evidence. The test
+# evidence (pololei-<version>-test-evidence.tar.gz and .json, see collect-test-evidence.sh) is
+# handled like the report: not reproducible, so it has its own manifest, and the first published
+# set stays.
 #   EXPECTED_COMMIT=<sha> publish-github-release.sh <version> <release-files-directory>
 set -euo pipefail
 
@@ -44,6 +47,7 @@ VERSION=$1
 DIR=$2
 : "${EXPECTED_COMMIT:?EXPECTED_COMMIT is required}"
 REPORT=pololei-$VERSION-dependency-check-report.html
+EVIDENCE=pololei-$VERSION-test-evidence
 
 fail() {
   echo "::error::$*" >&2
@@ -62,6 +66,9 @@ fi
 (cd "$DIR" && shasum -a 256 -c --quiet SHA256SUMS) || fail "The release files in $DIR do not match SHA256SUMS"
 if [[ -f $DIR/SCAN-SHA256SUMS ]]; then
   (cd "$DIR" && shasum -a 256 -c --quiet SCAN-SHA256SUMS) || fail "The report in $DIR does not match SCAN-SHA256SUMS"
+fi
+if [[ -f $DIR/SHA256SUMS-test-evidence ]]; then
+  (cd "$DIR" && shasum -a 256 -c --quiet SHA256SUMS-test-evidence) || fail "The test evidence in $DIR does not match SHA256SUMS-test-evidence"
 fi
 build=()
 while read -r _ name; do
@@ -91,7 +98,7 @@ has() { grep -qxF "$1" <<< "$existing"; }
 while IFS= read -r name; do
   [[ -z $name ]] && continue
   case $name in
-    SHA256SUMS | SCAN-SHA256SUMS | "$REPORT") ;;
+    SHA256SUMS | SCAN-SHA256SUMS | SHA256SUMS-test-evidence | "$REPORT" | "$EVIDENCE.tar.gz" | "$EVIDENCE.json") ;;
     *) printf '%s\n' "${build[@]}" | grep -qxF "$name" || fail "Release $VERSION has an unexpected asset $name; check it manually" ;;
   esac
 done <<< "$existing"
@@ -114,25 +121,45 @@ for name in ${missing[@]+"${missing[@]}"}; do
 done
 has SHA256SUMS || upload SHA256SUMS
 
-# the OWASP report: the first published one stays the report of the release
-if has "$REPORT" && has SCAN-SHA256SUMS; then
-  [[ $(remote_hash "$REPORT") == "$(remote_content SCAN-SHA256SUMS | awk -v name="$REPORT" '$2 == name || $2 == "*" name { print $1 }')" ]] \
-    || fail "$REPORT of the existing release $VERSION does not match its SCAN-SHA256SUMS"
-  if [[ -f $DIR/$REPORT && $(sha256 < "$DIR/$REPORT") != "$(remote_hash "$REPORT")" ]]; then
-    echo "The report of this run differs from the one of the release; the original report stays"
+# A group of files that is not reproducible (OWASP report, test evidence) with its own manifest:
+# the first published set stays the set of the release.
+#   group <manifest> <file>...
+group() {
+  local manifest=$1 name present=() absent=() local_all=true
+  shift
+  for name in "$@"; do
+    if has "$name"; then present+=("$name"); else absent+=("$name"); fi
+    [[ -f $DIR/$name ]] || local_all=false
+  done
+  if has "$manifest" && [[ ${#absent[@]} -eq 0 ]]; then
+    for name in "$@"; do
+      [[ $(remote_hash "$name") == "$(remote_content "$manifest" | awk -v name="$name" '$2 == name || $2 == "*" name { print $1 }')" ]] \
+        || fail "$name of the existing release $VERSION does not match its $manifest"
+      if [[ -f $DIR/$name && $(sha256 < "$DIR/$name") != "$(remote_hash "$name")" ]]; then
+        echo "$name of this run differs from the one of the release; the original stays"
+      fi
+    done
+  elif has "$manifest"; then
+    fail "Release $VERSION has a $manifest but not all of: $*; check it manually"
+  elif [[ ${#present[@]} -gt 0 ]]; then
+    for name in "${present[@]}"; do
+      [[ -f $DIR/$name && $(sha256 < "$DIR/$name") == "$(remote_hash "$name")" ]] \
+        || fail "$name of the existing release $VERSION has no $manifest and differs from this run; check it manually"
+    done
+    for name in ${absent[@]+"${absent[@]}"}; do
+      [[ -f $DIR/$name ]] || fail "$name of the existing release $VERSION is incomplete and missing in this run; check it manually"
+      upload "$name"
+    done
+    upload "$manifest"
+  elif [[ $local_all == true ]]; then
+    for name in "$@"; do upload "$name"; done
+    upload "$manifest"
+  else
+    echo "No $manifest group for release $VERSION"
   fi
-elif has "$REPORT"; then
-  [[ -f $DIR/$REPORT && $(sha256 < "$DIR/$REPORT") == "$(remote_hash "$REPORT")" ]] \
-    || fail "$REPORT of the existing release $VERSION has no SCAN-SHA256SUMS and differs from the report of this run; check it manually"
-  upload SCAN-SHA256SUMS
-elif has SCAN-SHA256SUMS; then
-  fail "Release $VERSION has a SCAN-SHA256SUMS but no $REPORT; check it manually"
-elif [[ -f $DIR/$REPORT ]]; then
-  upload "$REPORT"
-  upload SCAN-SHA256SUMS
-else
-  echo "No OWASP report for release $VERSION"
-fi
+}
+group SCAN-SHA256SUMS "$REPORT"
+group SHA256SUMS-test-evidence "$EVIDENCE.tar.gz" "$EVIDENCE.json"
 
 # publish the draft only when everything is there
 existing=$(gh release view "$VERSION" --json assets --jq '.assets[].name')

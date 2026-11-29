@@ -44,6 +44,15 @@ built by the same workflow from the `main` branch only:
   checksum (`SCAN-SHA256SUMS`), and the changes from `CHANGELOG.md`. `SHA256SUMS` covers only the
   reproducible build artifacts; the report depends on the vulnerability data of the day it was
   made, so it is checked separately.
+- **Test evidence:** `pololei-<version>-test-evidence.tar.gz` holds the Surefire and Failsafe
+  reports of the Java 21 and 25 jobs and the identifier corpus of the release run, the tool
+  versions of each job, the workflow and the POMs that configure the checks, and `evidence.json`.
+  The latter names the commit and the workflow run and lists, per test job, the number of tests,
+  failures and skipped cases (with reason) and the SHA-256 of every archived file. The summary is
+  attached as `pololei-<version>-test-evidence.json`, the archive carries a build provenance
+  attestation, and `SHA256SUMS-test-evidence` holds the checksums of both files. The evidence is
+  kept as long as the release exists; release assets are not touched by the cleanup of workflow
+  runs. Test reports contain timestamps, so they are not part of `SHA256SUMS`.
 
 ## Verifying a release
 

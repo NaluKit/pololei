@@ -4,6 +4,23 @@ All notable changes to pololei are documented in this file. The format is based 
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each release also has its own API
 reference in `docs/api/<version>.md`.
 
+## [Unreleased]
+
+### Added
+
+- Test evidence of the release run: the GitHub release carries `pololei-<version>-test-evidence.tar.gz`
+  (Surefire and Failsafe reports of Java 21 and 25 and the identifier corpus, tool versions of each job,
+  workflow and POMs), the summary `pololei-<version>-test-evidence.json` and `SHA256SUMS-test-evidence`.
+  The archive and the SBOMs carry a build provenance attestation. See `SECURITY.md`.
+- `scripts/release/prepare-release.sh` makes the mechanical changes of a release (version, supported line in
+  `SECURITY.md`, `CHANGELOG.md` section, API reference, README versions) and runs `check-release.sh`.
+
+### Changed
+
+- The CI uploads the test reports of every run, not only of failed ones, and records the tool versions. The
+  release dry-run checks the SBOMs, and the new job `ci-scripts` runs the script tests on every build and
+  must succeed before a deploy.
+
 ## [1.0.0] - 2026-11-26
 
 ### Fixed

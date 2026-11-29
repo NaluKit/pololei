@@ -27,6 +27,7 @@ WORK=$(mktemp -d)
 trap 'rm -rf "${WORK:?}"' EXIT
 VERSION=1.0.0
 REPORT=pololei-$VERSION-dependency-check-report.html
+EVID=pololei-$VERSION-test-evidence
 ID=11111111-2222-3333-4444-555555555555
 failed=0
 fail() { echo "FAIL: $*" >&2; failed=1; }
@@ -96,8 +97,11 @@ done
 echo "<project>parent</project>" > "$R/central/pololei-parent/pololei-parent-$VERSION.pom"
 (cd "$R/central" && find . -mindepth 2 -type f | sed 's:^\./::' | LC_ALL=C sort | xargs shasum -a 256 > CENTRAL-SHA256SUMS)
 echo "<html>report of the release</html>" > "$R/$REPORT"
+echo "evidence archive" > "$R/$EVID.tar.gz"
+echo "{\"evidence\":true}" > "$R/$EVID.json"
+(cd "$R" && shasum -a 256 "$EVID.tar.gz" "$EVID.json" > SHA256SUMS-test-evidence)
 echo "notes" > "$R/RELEASE-NOTES.md"
-(cd "$R" && ls ./*.jar ./*.json | sed 's:^\./::' | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS && shasum -a 256 "$REPORT" > SCAN-SHA256SUMS)
+(cd "$R" && ls ./*.jar ./*-cyclonedx.json | sed 's:^\./::' | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS && shasum -a 256 "$REPORT" > SCAN-SHA256SUMS)
 MANIFEST_HASH=$(shasum -a 256 < "$R/central/CENTRAL-SHA256SUMS" | cut -c1-64)
 
 # --------------------------------------------------------------------------------- Maven Central
@@ -174,7 +178,7 @@ records_reset
 
 # -------------------------------------------------------------------------------- GitHub release
 publish() { "$HERE/publish-github-release.sh" "$VERSION" "$R" > "$WORK/out" 2> "$WORK/err" || echo "exit"; }
-expected_assets() { (cd "$R" && ls ./*.jar ./*.json SHA256SUMS "$REPORT" SCAN-SHA256SUMS | sed 's:^\./::' | LC_ALL=C sort); }
+expected_assets() { (cd "$R" && ls ./*.jar ./*-cyclonedx.json SHA256SUMS "$REPORT" SCAN-SHA256SUMS "$EVID.tar.gz" "$EVID.json" SHA256SUMS-test-evidence | sed 's:^\./::' | LC_ALL=C sort); }
 complete() { # the release has exactly the local assets with identical content and is published
   if [[ $(ls "$GH_DIR" | LC_ALL=C sort) != "$(expected_assets)" ]]; then
     fail "$1: assets differ"
@@ -212,11 +216,31 @@ drop "$REPORT"
 drop SCAN-SHA256SUMS
 [[ $(publish) != exit ]] || { cat "$WORK/err" >&2; fail "missing report and manifest were not completed"; }
 complete "missing report and manifest"
+# test evidence: a missing manifest is uploaded again, a lost archive with its manifest present fails
+restore
+drop SHA256SUMS-test-evidence
+[[ $(publish) != exit ]] || { cat "$WORK/err" >&2; fail "missing evidence manifest was not completed"; }
+complete "missing evidence manifest"
+restore
+drop "$EVID.tar.gz"
+[[ $(publish) == exit ]] || fail "a lost evidence archive with its manifest present must fail"
+restore
+drop "$EVID.tar.gz"
+drop "$EVID.json"
+drop SHA256SUMS-test-evidence
+[[ $(publish) != exit ]] || { cat "$WORK/err" >&2; fail "missing evidence was not completed"; }
+complete "missing evidence"
+restore
+echo tampered > "$GH_DIR/$EVID.json"
+[[ $(publish) == exit ]] || fail "evidence that does not match its manifest must fail"
 # a draft with some build artifacts only (no manifests, no report)
 restore
 drop SHA256SUMS
 drop "$REPORT"
 drop SCAN-SHA256SUMS
+drop "$EVID.tar.gz"
+drop "$EVID.json"
+drop SHA256SUMS-test-evidence
 drop "pololei-epc-$VERSION.jar"
 touch "$GH_DIR.draft"
 [[ $(publish) != exit ]] || { cat "$WORK/err" >&2; fail "a draft without manifests was not completed"; }

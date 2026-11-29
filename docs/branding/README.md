@@ -17,7 +17,7 @@ Logo, icons and favicons of pololei, derived from [the original concept](pololei
 | `pololei-favicon-180.png` | Apple touch icon, 180 × 180 px |
 | `pololei-favicon-512.png` | Web app manifest or avatar, 512 × 512 px |
 | `favicon.ico` | Browser favicon with 16, 32 and 48 px images |
-| `pololei-logo-concept-v1.png` | Unmodified original AI-generated concept, 1254 × 1254 px, white background |
+| `pololei-logo-concept-v1.png` | Unmodified original concept, 1254 × 1254 px, white background |
 
 The logo, banner, icon and mark have transparent backgrounds, including the dark variants. Dark variants replace navy artwork with pale blue; they do not add a dark background. The favicon has a navy tile, with transparency outside its rounded corners.
 
