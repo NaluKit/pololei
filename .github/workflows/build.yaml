@@ -74,13 +74,29 @@ jobs:
       # missing @param, @return or @throws fails the build here, not only in a later release.
       - name: Check the JavaDoc
         run: mvn package -ntp -DskipTests -pl pololei,pololei-epc,pololei-creditor -am org.apache.maven.plugins:maven-javadoc-plugin:jar
+      # Tool versions of this job, archived with the reports as part of the release evidence.
+      - name: Record the tool versions
+        if: always()
+        run: |
+          mkdir -p target/ci-evidence
+          {
+            echo "job: ${{ github.job }}"
+            echo "runner image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"
+            echo "commit: $GITHUB_SHA"
+            echo "run: $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            java -version 2>&1
+            mvn -version 2>&1
+          } > target/ci-evidence/environment.txt
+      # Always uploaded, not only on failure: the maven-deploy job archives the reports of a
+      # successful release run as a permanent part of the GitHub release.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        if: failure()
+        if: always()
         with:
           name: test-reports-jdk${{ matrix.java }}
           path: |
             **/target/surefire-reports/
             **/target/failsafe-reports/
+            target/ci-evidence/
 
   # Static release check (scripts/release/check-release.sh) for pull requests against main, so an
   # inconsistent release is found before the merge and not only in the deploy job.
@@ -100,6 +116,19 @@ jobs:
           scripts/release/check-release.sh "$version"
       - name: Check the release note links
         run: scripts/release/test-release-notes.sh
+
+  # Regression tests of the CI and release scripts, for every build: the release publishing, the
+  # OWASP database scripts, the pinning of actions and images and the POM properties.
+  ci-scripts:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
       - name: Check the release publishing scripts
         run: |
           scripts/release/test-collect-release-files.sh
@@ -132,6 +161,24 @@ jobs:
           cache: maven
       - name: Package with release profile
         run: mvn verify -ntp -DskipTests -Dgpg.skip -P release
+      # Every published module and the parent must have produced a CycloneDX SBOM, so a missing or
+      # broken SBOM shows up here and not only after the deploy to Maven Central.
+      - name: Check the SBOMs
+        run: |
+          modules=$(sed -n 's:.*<module>\(.*\)</module>.*:\1:p' pom.xml | grep -v -e '^test-pololei-corpus$')
+          failed=0
+          for bom in target/bom.json $(for m in $modules; do echo "$m/target/bom.json"; done); do
+            if [[ ! -f $bom ]]; then
+              echo "::error::Missing SBOM $bom"
+              failed=1
+            elif ! jq -e '.bomFormat == "CycloneDX" and (.metadata.component.name | length > 0)' "$bom" > /dev/null; then
+              echo "::error::$bom is not a valid CycloneDX SBOM"
+              failed=1
+            else
+              echo "$bom: $(jq -r '.specVersion' "$bom"), $(jq '.components // [] | length' "$bom") components"
+            fi
+          done
+          exit $failed
 
   # Informational only, so it runs with the weekly build and not on every push.
   check-versions:
@@ -220,7 +267,7 @@ jobs:
       # build provenance attestations of the release artifacts
       id-token: write
       attestations: write
-    needs: [ verify, release-dry-run, owasp ]
+    needs: [ verify, ci-scripts, release-dry-run, owasp ]
     if: github.event_name == 'push' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main')
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -309,6 +356,19 @@ jobs:
         run: |
           report=$(find owasp-report -name dependency-check-report.html | head -n 1)
           scripts/release/collect-release-files.sh "$VERSION" release-files "$report"
+      # The test evidence: the reports of Java 21 and 25 and the identifier corpus of this run, the
+      # tool versions and the check configuration. Release assets are kept as long as the release
+      # exists and are not touched by the cleanup of workflow runs.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        if: steps.mode.outputs.release == 'true'
+        with:
+          pattern: 'test-reports-jdk*'
+          path: test-reports
+      - name: Collect the test evidence
+        if: steps.mode.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.project.outputs.version }}
+        run: scripts/release/collect-test-evidence.sh "$VERSION" test-reports release-files
       # The prepared release set of this attempt, kept with the run before anything is published.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: steps.mode.outputs.release == 'true'
@@ -398,7 +458,10 @@ jobs:
         if: steps.mode.outputs.release == 'true'
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
         with:
-          subject-path: release-files/*.jar
+          subject-path: |
+            release-files/*.jar
+            release-files/*-cyclonedx.json
+            release-files/*-test-evidence.tar.gz
       - name: Create or complete the GitHub release
         if: steps.mode.outputs.release == 'true'
         env:

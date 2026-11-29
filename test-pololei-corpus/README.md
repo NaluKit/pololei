@@ -1,12 +1,12 @@
 # Public identifier test corpus
 
-Unchanged test files of nine public projects, pinned to a commit and retrieved on 2026-11-15: the
+Unchanged test files of eleven public projects, pinned to a commit and retrieved on 2026-11-15: the
 IBANs, BICs and SEPA Creditor Identifiers their authors state as valid or invalid, and their EPC QR
 code test cases with the payload they expect or the input they reject. The corpus supplements the unit
 tests, which are written against the specifications, with third-party cases: values found in the wild,
 other formats of input, territories, deliberate errors, and other implementations of EPC069-12.
 
-**Results: 1165 values from 8 files (592 IBANs, 545 BICs, 28 Creditor Identifiers). pololei agrees with the upstream statement for 1116 of them; 49 results are explained one by one.**
+**Results: 1224 values from 15 files (651 IBANs, 545 BICs, 28 Creditor Identifiers). pololei agrees with the upstream statement for 1174 of them; 51 results are explained one by one.**
 
 **EPC QR code: 67 cases from 4 files; pololei builds 39 payloads and rejects 28 inputs. It agrees with the upstream test for 58 cases; 9 results are explained one by one.**
 
@@ -72,6 +72,8 @@ Each difference is listed with its reason in the `note` column of
 | 1 | python-stdnum: valid BIC `GEBA-BEBB` | `INVALID_LENGTH` | Same for a BIC. |
 | 1 | python-stdnum: invalid Belgian IBAN | valid, national check fails | stdnum.be.iban includes the national check digits; pololei reports them with the national check. |
 | 11 | commons-validator, sepa_king, sepa_rator: invalid IBANs in lower case or with spaces | valid | pololei accepts lower case letters and spaces and normalizes them; sepa_rator rejects them on purpose, because SEPA XML files need the electronic format. |
+| 1 | iban4j: IBAN rejected by its Dutch national rule (`NL26ABNA0417164500`) | valid, national check `NOT_SUPPORTED` | pololei has no national check digit rule for NL; the international rules accept the IBAN. |
+| 1 | ibantools: valid IBAN `FI6879826661004681` | valid, national check fails | The international check digits are correct; the Finnish national check digits fail in pololei and in the independent check made before the values were taken. |
 
 sepa_rator, the maintained successor of sepa_king, contains the same Creditor Identifier cases with
 corrected check digits (CH13, SE41, PL18, NO38, BG07, AT88, FR72, NL42) and checks them with MOD 97-10;
@@ -110,6 +112,9 @@ text field; `null` and an empty string mean "not set".
 | --- | --- | ---: | ---: | --- |
 | [python-stdnum](https://github.com/arthurdejong/python-stdnum) | `7ddf2ed279bbd46c44c6661f3bdaaac29d3adf0c` | 3 | 841 | LGPL-2.1-or-later |
 | [Apache Commons Validator](https://github.com/apache/commons-validator) | `8ca512b49d1ca58b61ebf11af82f0e714fb3be56` | 1 | 126 | Apache-2.0; NOTICE included |
+| [Apache Commons Validator](https://github.com/apache/commons-validator) (2nd commit) | `19df952e418f32e6c70776f11a60902cd7bb4056` | 2 | 9 | Apache-2.0; NOTICE included |
+| [iban4j](https://github.com/arturmkrtchyan/iban4j) | `f492609748cfcacfa743764f41cccc5021eea69a` | 4 | 22 | Apache-2.0 |
+| [ibantools](https://github.com/simplify/ibantools) | `d42c8af6f6dd8ee29033bc98cc41baf8323b0744` | 1 | 28 | MIT |
 | [schwifty](https://github.com/mdomke/schwifty) | `a9be09003d41397526201edb2999951720961441` | 2 | 137 | MIT |
 | [sepa_king](https://github.com/salesking/sepa_king) | `41d561362e7af4bcd7da7bfad97e6e5e2d32f7bb` | 1 | 27 | MIT |
 | [sepa_rator](https://github.com/AdVitam/sepa_rator) | `1d6e9cae16172b108dca14b59cbaff6edc7b5754` | 1 | 34 | MIT |
@@ -123,7 +128,7 @@ upstream paths: `tests/test_iban.doctest`, `tests/test_bic.doctest` and `tests/t
 of python-stdnum, `IBANValidatorTest.java` of Commons Validator, `tests/test_iban.py` and
 `tests/test_bic.py` of schwifty, `spec/validator_spec.rb` of sepa_king and of sepa_rator, `test/girocode_test.rb` of
 girocode, `pkg/payment/payment_test.go` and `pkg/payment/output_test.go` (constants) of payme,
-`test.js` of sepa-payment-qr-code, and `tests/test_helpers_epcqr.py` of segno. Only the sections listed
+`test.js` of sepa-payment-qr-code, and `tests/test_helpers_epcqr.py` of segno. Of the later additions: `IBANCheckDigitTest.java` and `IBANtests.txt` of Commons Validator, four test files of iban4j (`IbanUtilCountryRulesTest.java`, `TestDataHelper.java`, `CountryRulesAlgorithmTest.java`, `NationalCheckDigitAlgorithmTest.java`) and `test/ibantools_test.js` of ibantools. The additions take only lines whose IBAN the upstream test states as valid or as rejected by a national rule; the expected results were fixed from the IBAN registry and an independent implementation of the algorithms before the pololei run. Only the sections listed
 in `sections.tsv` and the cases of `epc-cases.tsv` are used; the rest of each file is code of the
 upstream test and is not run.
 

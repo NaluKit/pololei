@@ -55,7 +55,7 @@
   </developers>
 
   <properties>
-    <revision>1.0.0</revision>
+    <revision>1.1.0</revision>
 
     <gwt.version>2.13.1</gwt.version>
     <junit.version>6.1.3</junit.version>
@@ -358,6 +358,9 @@
             <configuration>
               <outputFormat>json</outputFormat>
               <includeTestScope>false</includeTestScope>
+              <!-- provided dependencies (gwt-user in pololei-gwt) come from the application, not with
+                   the module, so the SBOM lists only what a user gets with it -->
+              <includeProvidedScope>false</includeProvidedScope>
             </configuration>
             <executions>
               <execution>

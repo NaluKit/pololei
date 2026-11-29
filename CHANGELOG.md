@@ -4,6 +4,32 @@ All notable changes to pololei are documented in this file. The format is based 
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each release also has its own API
 reference in `docs/api/<version>.md`.
 
+## [Unreleased]
+
+## [1.1.0] - 2026-11-29
+
+See the [API reference for 1.1.0](docs/api/1.1.0.md). This release adds release evidence (test evidence, release preparation script) and more public test data; the library API is unchanged compared with 1.0.0.
+
+### Added
+
+- Test evidence of the release run: the GitHub release carries `pololei-<version>-test-evidence.tar.gz`
+  (Surefire and Failsafe reports of Java 21 and 25 and the identifier corpus, tool versions of each job,
+  workflow and POMs), the summary `pololei-<version>-test-evidence.json` and `SHA256SUMS-test-evidence`.
+  The archive and the SBOMs carry a build provenance attestation. See `SECURITY.md`.
+- `scripts/release/prepare-release.sh` makes the mechanical changes of a release (version, supported line in
+  `SECURITY.md`, `CHANGELOG.md` section, API reference, README versions) and runs `check-release.sh`.
+- The public identifier corpus has 59 more IBANs from Commons Validator, iban4j and ibantools (Apache-2.0 and
+  MIT test files, commit-pinned, with their license texts). Only values with an upstream statement are taken.
+  The expected results come from the IBAN registry and an independent check, not from pololei.
+- Tests of random IBANs with a fixed bank for NO (banks `8601` and `0000`) and SK (bank `1200`): the bank code
+  is kept, the same seed gives the same IBAN, and an IBAN with damaged national check digits is rejected.
+
+### Changed
+
+- The CI uploads the test reports of every run, not only of failed ones, and records the tool versions. The
+  release dry-run checks the SBOMs, and the new job `ci-scripts` runs the script tests on every build and
+  must succeed before a deploy.
+
 ## [1.0.0] - 2026-11-26
 
 ### Fixed
@@ -25,8 +51,9 @@ reference in `docs/api/<version>.md`.
   validation rules of `Bic.parse` (iban4j #62).
 - `Bic.random(...)`: random BIC test data with an injectable `Random`, a settable country and 8 or 11 characters
   (iban4j #43). The BIC is syntactically valid, not a test BIC, and not guaranteed to be unassigned.
-- Release evidence for audits: every module is published with its SBOM in CycloneDX format
-  (`<module>-<version>-cyclonedx.json`); the build is reproducible (fixed archive timestamp, set
+- Release evidence for audits: every module and the parent POM are published with their SBOM in
+  CycloneDX format (`<artifact>-<version>-cyclonedx.json`, runtime dependencies only, without
+  `provided` ones such as `gwt-user`); a release is not collected if one of them is missing; the build is reproducible (fixed archive timestamp, set
   to the commit time of the release); the release JARs carry a GitHub build provenance
   attestation; the GitHub release lists the JARs, SBOMs, `SHA256SUMS` (JARs and SBOMs), the OWASP
   Dependency-Check report of the release build with `SCAN-SHA256SUMS`, and the changes of the version.
@@ -176,7 +203,8 @@ keep their results unless listed under *Changed behaviour*.
 - `Iban.random(...)` does not calculate national check digits; use `Iban.builder().nationalCheckDigits(true).buildRandom(random)`.
 - Country data stays SWIFT IBAN registry release 100, prefixes of iban4j outside the registry are rejected.
 
-[Unreleased]: https://github.com/NaluKit/pololei/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/NaluKit/pololei/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/NaluKit/pololei/releases/tag/1.1.0
 [1.0.0]: https://github.com/NaluKit/pololei/releases/tag/1.0.0
 [1.0.0-rc01]: https://github.com/NaluKit/pololei/releases/tag/1.0.0-rc01
 

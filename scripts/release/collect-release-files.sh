@@ -21,7 +21,8 @@
 # rebuilds the release to compare it:
 #   <module>-<version>.jar, -sources.jar, -javadoc.jar   the JARs of every published module; all
 #                                                        three are required
-#   <module>-<version>-cyclonedx.json                    the SBOM (CycloneDX) of every module
+#   <artifact>-<version>-cyclonedx.json                  the SBOM (CycloneDX) of every module and
+#                                                        of the parent POM; all are required
 #   SHA256SUMS                                           SHA-256 of the JARs and SBOMs: the
 #                                                        reproducible build artifacts
 #   pololei-<version>-dependency-check-report.html       the OWASP report, if one is passed
@@ -105,10 +106,13 @@ for module in $modules; do
   central_file "$ROOT/$module/.flattened-pom.xml" "$module" "$module-$VERSION.pom"
 done
 central_file "$ROOT/.flattened-pom.xml" pololei-parent "pololei-parent-$VERSION.pom"
-if [[ -f $ROOT/target/bom.json ]]; then
-  cp "$ROOT/target/bom.json" "$OUT/pololei-parent-$VERSION-cyclonedx.json"
-  central_file "$ROOT/target/bom.json" pololei-parent "pololei-parent-$VERSION-cyclonedx.json"
+# the parent POM is published too, so its SBOM is required like those of the modules
+if [[ ! -f $ROOT/target/bom.json ]]; then
+  echo "Missing SBOM $ROOT/target/bom.json" >&2
+  exit 1
 fi
+cp "$ROOT/target/bom.json" "$OUT/pololei-parent-$VERSION-cyclonedx.json"
+central_file "$ROOT/target/bom.json" pololei-parent "pololei-parent-$VERSION-cyclonedx.json"
 
 (cd "$OUT" && find . -maxdepth 1 -type f \( -name '*.jar' -o -name '*-cyclonedx.json' \) | sed 's:^\./::' | LC_ALL=C sort |
   xargs shasum -a 256 > SHA256SUMS)
@@ -140,7 +144,9 @@ fi
   echo "The JARs are published to Maven Central with GPG signatures. This release carries for every"
   echo "module the SBOM (\`*-cyclonedx.json\`), the SHA-256 checksums of the JARs and the SBOMs"
   echo "(\`SHA256SUMS\`), the OWASP Dependency-Check report of the release build with its own checksum"
-  echo "(\`SCAN-SHA256SUMS\`), and a build provenance attestation of GitHub. The build is reproducible;"
+  echo "(\`SCAN-SHA256SUMS\`), the test evidence of the release run (\`*-test-evidence.tar.gz\`,"
+  echo "\`*-test-evidence.json\`, \`SHA256SUMS-test-evidence\`), and a build provenance attestation of"
+  echo "GitHub. The build is reproducible;"
   echo "see [Verifying a release](https://github.com/NaluKit/pololei/blob/main/SECURITY.md#verifying-a-release)."
 } > "$OUT/RELEASE-NOTES.md"
 

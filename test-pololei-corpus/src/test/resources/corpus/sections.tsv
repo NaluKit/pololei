@@ -42,3 +42,62 @@ sepa_rator/spec/validator_spec.rb	198	198	IBAN	valid	'([^']*)'	IBANValidator.val
 sepa_rator/spec/validator_spec.rb	202	202	IBAN	invalid	'([^']*)'	IBANValidator.valid_iban?: false for a wrong checksum
 sepa_rator/spec/validator_spec.rb	206	206	IBAN	invalid	'([^']*)'	IBANValidator.valid_iban?: false for lower case
 sepa_rator/spec/validator_spec.rb	210	210	IBAN	invalid	'([^']*)'	IBANValidator.valid_iban?: false for spaces
+ibantools/test/ibantools_test.js	214	214	IBAN	valid	(?<![A-Za-z0-9])(BA391990440001200279)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	50	50	IBAN	national-invalid	(?<![A-Za-z0-9])(BA551290079401028594)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	38	38	IBAN	national-invalid	(?<![A-Za-z0-9])(BE19539007557034)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java	101	101	IBAN	valid	(?<![A-Za-z0-9])(BE62510007547061)(?![A-Za-z0-9])	IBAN stated valid by Commons Validator
+commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java	108	108	IBAN	valid	(?<![A-Za-z0-9])(CH3900700115201849173)(?![A-Za-z0-9])	IBAN stated valid by Commons Validator
+ibantools/test/ibantools_test.js	316	316	IBAN	valid	(?<![A-Za-z0-9])(CH4431999123000889012)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+ibantools/test/ibantools_test.js	37	37	IBAN	valid	(?<![A-Za-z0-9])(CR25010200009074883572)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+ibantools/test/ibantools_test.js	757	757	IBAN	valid	(?<![A-Za-z0-9])(DE75512108001245126199)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+iban4j/src/test/java/org/iban4j/TestDataHelper.java	182	182	IBAN	valid	(?<![A-Za-z0-9])(DJ9400010000000154001100106)(?![A-Za-z0-9])	IBAN stated valid by iban4j
+ibantools/test/ibantools_test.js	247	247	IBAN	valid	(?<![A-Za-z0-9])(EE443300338400100007)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+ibantools/test/ibantools_test.js	253	253	IBAN	valid	(?<![A-Za-z0-9])(EE901700017000000006)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+ibantools/test/ibantools_test.js	256	256	IBAN	valid	(?<![A-Za-z0-9])(EE975500000550008329)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+iban4j/src/test/java/org/iban4j/TestDataHelper.java	769	769	IBAN	valid	(?<![A-Za-z0-9])(ES4000495525592810597769)(?![A-Za-z0-9])	IBAN stated valid by iban4j
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	65	65	IBAN	national-invalid	(?<![A-Za-z0-9])(ES4221000418450200061332)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+ibantools/test/ibantools_test.js	46	46	IBAN	valid	(?<![A-Za-z0-9])(ES4901825500610201630983)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+ibantools/test/ibantools_test.js	816	816	IBAN	valid	(?<![A-Za-z0-9])(ES6000491500051234567892)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java	118	118	IBAN	valid	(?<![A-Za-z0-9])(ES8023100001180000012345)(?![A-Za-z0-9])	IBAN stated valid by Commons Validator
+ibantools/test/ibantools_test.js	49	49	IBAN	national-invalid	(?<![A-Za-z0-9])(ES8350210036679521296135)(?![A-Za-z0-9])	IBAN ibantools rejects by a national rule; valid by the international rules
+ibantools/test/ibantools_test.js	268	268	IBAN	valid	(?<![A-Za-z0-9])(FI0488000710574083)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+ibantools/test/ibantools_test.js	265	265	IBAN	valid	(?<![A-Za-z0-9])(FI6879826661004681)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	77	77	IBAN	national-invalid	(?<![A-Za-z0-9])(FI9112345600000786)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+ibantools/test/ibantools_test.js	274	274	IBAN	valid	(?<![A-Za-z0-9])(FR22200410100505QZABCMGEF65)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+ibantools/test/ibantools_test.js	707	707	IBAN	valid	(?<![A-Za-z0-9])(FR3330002005500000157841Z25)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	89	89	IBAN	national-invalid	(?<![A-Za-z0-9])(FR6020041010050500013M52606)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+iban4j/src/test/java/org/iban4j/IbanUtilCountryRulesTest.java	57	57	IBAN	valid	(?<![A-Za-z0-9])(GB82WEST12345698765432)(?![A-Za-z0-9])	IBAN stated valid by iban4j
+ibantools/test/ibantools_test.js	289	289	IBAN	valid	(?<![A-Za-z0-9])(HU43100320000122032850002447)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+ibantools/test/ibantools_test.js	286	286	IBAN	valid	(?<![A-Za-z0-9])(HU51100320000122013950000249)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+ibantools/test/ibantools_test.js	292	292	IBAN	valid	(?<![A-Za-z0-9])(HU90100320000160120200000000)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+iban4j/src/test/java/org/iban4j/countryrules/NationalCheckDigitAlgorithmTest.java	108	108	IBAN	valid	(?<![A-Za-z0-9])(IT17X05428111010A0000123456)(?![A-Za-z0-9])	IBAN stated valid by iban4j
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	101	101	IBAN	national-invalid	(?<![A-Za-z0-9])(IT33X0542811101000000123457)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+iban4j/src/test/java/org/iban4j/countryrules/NationalCheckDigitAlgorithmTest.java	105	105	IBAN	national-invalid	(?<![A-Za-z0-9])(IT56H05428111010A0000123456)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+ibantools/test/ibantools_test.js	226	226	IBAN	valid	(?<![A-Za-z0-9])(ME25907000000005800138)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	125	125	IBAN	national-invalid	(?<![A-Za-z0-9])(ME58505000012345678551)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+ibantools/test/ibantools_test.js	220	220	IBAN	valid	(?<![A-Za-z0-9])(MK07500120050057453)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	113	113	IBAN	national-invalid	(?<![A-Za-z0-9])(MK40250120000058584)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+ibantools/test/ibantools_test.js	169	169	IBAN	valid	(?<![A-Za-z0-9])(NI79BAMC00000000000003123123)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+ibantools/test/ibantools_test.js	304	304	IBAN	valid	(?<![A-Za-z0-9])(NL08INGB0000000555)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	137	137	IBAN	national-invalid	(?<![A-Za-z0-9])(NL26ABNA0417164500)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java	150	150	IBAN	valid	(?<![A-Za-z0-9])(NL39RABO0300065264)(?![A-Za-z0-9])	IBAN stated valid by Commons Validator
+ibantools/test/ibantools_test.js	22	22	IBAN	valid	(?<![A-Za-z0-9])(NL50PSTB0000054322)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	149	149	IBAN	national-invalid	(?<![A-Za-z0-9])(NO5086011117945)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+iban4j/src/test/java/org/iban4j/TestDataHelper.java	1049	1049	IBAN	valid	(?<![A-Za-z0-9])(OM040280000012345678901)(?![A-Za-z0-9])	IBAN stated valid by iban4j
+ibantools/test/ibantools_test.js	205	205	IBAN	valid	(?<![A-Za-z0-9])(PL10105000997603123456789123)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java	154	154	IBAN	valid	(?<![A-Za-z0-9])(PL27114020040000300201355387)(?![A-Za-z0-9])	IBAN stated valid by Commons Validator
+commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java	155	155	IBAN	valid	(?<![A-Za-z0-9])(PL60102010260000042270201111)(?![A-Za-z0-9])	IBAN stated valid by Commons Validator
+ibantools/test/ibantools_test.js	232	232	IBAN	valid	(?<![A-Za-z0-9])(PT50000405010020500101441)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+ibantools/test/ibantools_test.js	229	229	IBAN	valid	(?<![A-Za-z0-9])(PT50002600000524218600185)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+iban4j/src/test/java/org/iban4j/IbanUtilCountryRulesTest.java	29	29	IBAN	national-invalid	(?<![A-Za-z0-9])(PT52000201231234567850154)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	173	173	IBAN	national-invalid	(?<![A-Za-z0-9])(RS67260005601001611579)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+ibantools/test/ibantools_test.js	190	190	IBAN	valid	(?<![A-Za-z0-9])(SC52BAHL01031234567890123456USD)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+iban4j/src/test/java/org/iban4j/TestDataHelper.java	667	667	IBAN	valid	(?<![A-Za-z0-9])(SD3529000000123456)(?![A-Za-z0-9])	IBAN stated valid by iban4j
+commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java	165	165	IBAN	valid	(?<![A-Za-z0-9])(SE3550000000054910000003)(?![A-Za-z0-9])	IBAN stated valid by Commons Validator
+ibantools/test/ibantools_test.js	238	238	IBAN	valid	(?<![A-Za-z0-9])(SI56051008000032875)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	198	198	IBAN	national-invalid	(?<![A-Za-z0-9])(SI72191000000123538)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	186	186	IBAN	national-invalid	(?<![A-Za-z0-9])(SK4712000000198742637641)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+ibantools/test/ibantools_test.js	202	202	IBAN	valid	(?<![A-Za-z0-9])(SO061000001123123456789)(?![A-Za-z0-9])	IBAN stated valid by ibantools
+iban4j/src/test/java/org/iban4j/countryrules/CountryRulesAlgorithmTest.java	210	210	IBAN	national-invalid	(?<![A-Za-z0-9])(TN1110006035183598478531)(?![A-Za-z0-9])	IBAN iban4j rejects by a national rule; valid by the international rules
+commons-validator/src/test/resources/org/apache/commons/validator/routines/checkdigit/IBANtests.txt	101	101	IBAN	valid	^(\S.*?)\s*$	IBAN stated valid by Commons Validator
+commons-validator/src/test/resources/org/apache/commons/validator/routines/checkdigit/IBANtests.txt	105	105	IBAN	valid	^(\S.*?)\s*$	IBAN stated valid by Commons Validator
