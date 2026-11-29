@@ -25,8 +25,9 @@ reference in `docs/api/<version>.md`.
   validation rules of `Bic.parse` (iban4j #62).
 - `Bic.random(...)`: random BIC test data with an injectable `Random`, a settable country and 8 or 11 characters
   (iban4j #43). The BIC is syntactically valid, not a test BIC, and not guaranteed to be unassigned.
-- Release evidence for audits: every module is published with its SBOM in CycloneDX format
-  (`<module>-<version>-cyclonedx.json`); the build is reproducible (fixed archive timestamp, set
+- Release evidence for audits: every module and the parent POM are published with their SBOM in
+  CycloneDX format (`<artifact>-<version>-cyclonedx.json`, runtime dependencies only, without
+  `provided` ones such as `gwt-user`); a release is not collected if one of them is missing; the build is reproducible (fixed archive timestamp, set
   to the commit time of the release); the release JARs carry a GitHub build provenance
   attestation; the GitHub release lists the JARs, SBOMs, `SHA256SUMS` (JARs and SBOMs), the OWASP
   Dependency-Check report of the release build with `SCAN-SHA256SUMS`, and the changes of the version.

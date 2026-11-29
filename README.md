@@ -474,6 +474,11 @@ request against `main`. `HEAD-SNAPSHOT` is the development build of the `dev` br
 for production use. Changes per release, and those not yet released, are listed in
 [CHANGELOG.md](CHANGELOG.md).
 
+Every module and the parent POM are published with a CycloneDX SBOM
+(`<artifact>-<version>-cyclonedx.json`) on Maven Central and on the GitHub release. It lists the runtime
+dependencies only; `provided` dependencies such as `gwt-user` of `pololei-gwt` come from the application
+and are not part of it. A release is not collected if one of these SBOMs is missing.
+
 Supported release lines, how releases are built and how to verify them, and how to report a
 vulnerability privately are described in [SECURITY.md](SECURITY.md). Please do not report
 vulnerabilities in public issues.

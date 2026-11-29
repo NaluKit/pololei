@@ -18,7 +18,7 @@
 #
 
 # Tests collect-release-files.sh with synthetic build outputs: a complete set, and sets without a
-# sources or javadoc JAR, an SBOM, a POM or the report, plus leftovers of another version, the
+# sources or javadoc JAR, a module or parent SBOM, a POM or the report, plus leftovers of another version, the
 # publication set for Maven Central, and the verification of SECURITY.md.
 set -euo pipefail
 
@@ -52,6 +52,8 @@ build() {
     echo "<project>$module</project>" > "$ROOT/$module/.flattened-pom.xml"
   done
   echo "<project>parent</project>" > "$ROOT/.flattened-pom.xml"
+  mkdir -p "$ROOT/target"
+  echo '{}' > "$ROOT/target/bom.json"
 }
 collect() {
   rm -rf "${WORK:?}/out"
@@ -61,22 +63,23 @@ collect() {
 build
 [[ $(collect "$WORK/report.html") == ok ]] || { cat "$WORK/log" >&2; fail "complete set"; }
 grep -q 'Collected 6 JARs' "$WORK/log" || fail "wrong JAR count"
-for f in alpha-$VERSION-sources.jar beta-$VERSION-javadoc.jar beta-$VERSION-cyclonedx.json; do
+for f in alpha-$VERSION-sources.jar beta-$VERSION-javadoc.jar beta-$VERSION-cyclonedx.json pololei-parent-$VERSION-cyclonedx.json; do
   [[ -f $WORK/out/$f ]] || fail "missing $f in the output"
   grep -q "$f" "$WORK/out/SHA256SUMS" || fail "$f is not in SHA256SUMS"
 done
 (cd "$WORK/out" && shasum -a 256 -c SHA256SUMS > /dev/null) || fail "SHA256SUMS does not match"
-[[ $(grep -c . "$WORK/out/SHA256SUMS") -eq 8 ]] || fail "SHA256SUMS should list 6 JARs and 2 SBOMs"
+[[ $(grep -c . "$WORK/out/SHA256SUMS") -eq 9 ]] || fail "SHA256SUMS should list 6 JARs and 3 SBOMs (2 modules and the parent)"
 grep -q "dependency-check-report" "$WORK/out/SHA256SUMS" && fail "the report must not be in SHA256SUMS"
 [[ -f $WORK/out/pololei-$VERSION-dependency-check-report.html ]] || fail "missing report in the output"
 (cd "$WORK/out" && shasum -a 256 -c SCAN-SHA256SUMS > /dev/null) || fail "SCAN-SHA256SUMS does not match"
 [[ $(grep -c . "$WORK/out/SCAN-SHA256SUMS") -eq 1 ]] || fail "SCAN-SHA256SUMS should list the report only"
 
-# the publication set for Maven Central: JARs, POMs and SBOMs of every module and the parent POM
+# the publication set for Maven Central: JARs, POMs and SBOMs of every module, the parent POM and its SBOM
 (cd "$WORK/out/central" && shasum -a 256 -c CENTRAL-SHA256SUMS > /dev/null) || fail "CENTRAL-SHA256SUMS does not match"
-[[ $(grep -c . "$WORK/out/central/CENTRAL-SHA256SUMS") -eq 11 ]] || fail "CENTRAL-SHA256SUMS should list 11 files"
+[[ $(grep -c . "$WORK/out/central/CENTRAL-SHA256SUMS") -eq 12 ]] || fail "CENTRAL-SHA256SUMS should list 12 files"
 for f in alpha/alpha-$VERSION.jar alpha/alpha-$VERSION-sources.jar beta/beta-$VERSION-javadoc.jar alpha/alpha-$VERSION.pom \
-         beta/beta-$VERSION-cyclonedx.json pololei-parent/pololei-parent-$VERSION.pom; do
+         beta/beta-$VERSION-cyclonedx.json pololei-parent/pololei-parent-$VERSION.pom \
+         pololei-parent/pololei-parent-$VERSION-cyclonedx.json; do
   grep -q " $f\$" "$WORK/out/central/CENTRAL-SHA256SUMS" || fail "$f is not in CENTRAL-SHA256SUMS"
 done
 cmp -s "$WORK/out/central/alpha/alpha-$VERSION.pom" "$ROOT/alpha/.flattened-pom.xml" || fail "the POM is not the flattened one"
@@ -88,7 +91,7 @@ build
 
 # each missing artifact is named and fails
 for victim in alpha/target/alpha-$VERSION-sources.jar beta/target/beta-$VERSION-javadoc.jar beta/target/bom.json alpha/target/alpha-$VERSION.jar \
-              beta/.flattened-pom.xml .flattened-pom.xml; do
+              beta/.flattened-pom.xml .flattened-pom.xml target/bom.json; do
   build
   rm "${ROOT:?}/${victim:?}"
   [[ $(collect) == failed ]] || fail "missing $victim was not detected"

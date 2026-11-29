@@ -33,9 +33,10 @@ built by the same workflow from the `main` branch only:
 
 - **Signatures:** every artifact on Maven Central is signed with GPG and carries MD5, SHA-1,
   SHA-256 and SHA-512 checksums.
-- **SBOM:** every module is published with its software bill of materials in CycloneDX format,
-  `<module>-<version>-cyclonedx.json`, listing all runtime dependencies with version, license and
-  hashes.
+- **SBOM:** every module and the parent POM are published with their software bill of materials in
+  CycloneDX format, `<artifact>-<version>-cyclonedx.json`, listing all runtime dependencies with
+  version, license and hashes. `provided` dependencies are not listed, because the application
+  supplies them: the SBOM of `pololei-gwt` contains `pololei`, not `gwt-user`.
 - **Provenance:** the JARs of a release carry a build provenance attestation of GitHub, which
   binds them to the commit and the workflow run that built them.
 - **Evidence:** the GitHub release of a version lists the JARs, the SBOMs, their SHA-256

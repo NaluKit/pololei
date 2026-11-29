@@ -358,6 +358,9 @@
             <configuration>
               <outputFormat>json</outputFormat>
               <includeTestScope>false</includeTestScope>
+              <!-- provided dependencies (gwt-user in pololei-gwt) come from the application, not with
+                   the module, so the SBOM lists only what a user gets with it -->
+              <includeProvidedScope>false</includeProvidedScope>
             </configuration>
             <executions>
               <execution>
