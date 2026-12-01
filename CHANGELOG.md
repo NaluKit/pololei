@@ -21,6 +21,11 @@ reference in `docs/api/<version>.md`.
   before it is merged. For the build to start on that pull request, store a token as the secret
   `OWASP_IMAGE_UPDATE_TOKEN`.
 
+### Changed
+
+- The README now states the versioning policy (Semantic Versioning, patch, minor and major
+  releases, no fixed release calendar) in the section "Releases and security".
+
 ## [1.1.0] - 2026-11-29
 
 See the [API reference for 1.1.0](docs/api/1.1.0.md). This release adds release evidence (test evidence, release preparation script) and more public test data; the library API is unchanged compared with 1.0.0.
