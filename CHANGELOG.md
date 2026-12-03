@@ -16,13 +16,19 @@ reference in `docs/api/<version>.md`.
   and contains no measurements. The written comparison (German) is `Comparsion.md`, with the inventory, the
   feature matrix and the sources and method in `docs/library-comparison/*.md`.
 - The workflow `update-owasp-image.yaml` keeps the digest of the OWASP database image in `build.yaml`
-  current: every night it runs `scripts/ci/update-owasp-image.sh --apply` and proposes a new digest as a
-  pull request to `dev`, so the diff is reviewed and the `owasp` job (age check and scan) runs on it
-  before it is merged. For the build to start on that pull request, store a token as the secret
-  `OWASP_IMAGE_UPDATE_TOKEN`.
+  current: every Sunday it runs `scripts/ci/update-owasp-image.sh --apply` and proposes a new digest as a
+  pull request to `dev` with auto-merge. GitHub merges it once the required checks of `dev` are green, so
+  the `owasp` job (age check and scan) runs on the new digest first; a red build leaves the pull request
+  open. Auto-merge needs "Allow auto-merge" and a rule for `dev` that requires the build job; without a
+  required check the pull request is left for a manual merge. For the build to start on that pull request,
+  store a token as the secret `OWASP_IMAGE_UPDATE_TOKEN`.
+- The workflow `report-owasp-image-failure.yaml` opens an issue (or comments on the open one) when the build
+  of the pull request `chore/owasp-image-update` fails, so a blocked image update is noticed.
 
 ### Changed
 
+- CI: the `owasp` job runs on the OWASP database image of 2026-12-01 and waits for the `ci-scripts` job;
+  changes to `Comparsion.md` alone no longer start a push build.
 - The README now states the versioning policy (Semantic Versioning, patch, minor and major
   releases, no fixed release calendar) in the section "Releases and security".
 

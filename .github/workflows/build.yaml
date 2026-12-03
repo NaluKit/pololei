@@ -25,6 +25,7 @@ on:
     paths-ignore:
       - "CHANGELOG.md"
       - "CODE_OF_CONDUCT.md"
+      - "Comparsion.md"
       - "README.md"
       - "SECURITY.md"
       - "docs/**"
@@ -150,7 +151,7 @@ jobs:
   # so problems with the release build show up before a merge and not only in the deploy job.
   release-dry-run:
     runs-on: ubuntu-26.04
-    needs: [ verify ]
+    needs: [ verify, ci-scripts ]
     if: github.event_name == 'push' || github.event_name == 'pull_request'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -183,7 +184,7 @@ jobs:
   # Informational only, so it runs with the weekly build and not on every push.
   check-versions:
     runs-on: ubuntu-26.04
-    needs: [ verify ]
+    needs: [ verify, ci-scripts ]
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     timeout-minutes: 8
     steps:
@@ -199,14 +200,14 @@ jobs:
   owasp:
     runs-on: ubuntu-26.04
     timeout-minutes: 8
-    needs: [ verify ]
+    needs: [ verify, ci-scripts ]
     services:
       # Pinned by digest, so that the executed image cannot change without a commit. The image
       # carries the vulnerability database, so a pinned image freezes it: the step "Check the age
       # of the vulnerability database" fails once the data is older than OWASP_DB_MAX_AGE_DAYS.
       # Refresh with scripts/ci/update-owasp-image.sh and review the diff.
       owasp-db:
-        image: nalusolutionsgmbh/owasp-maven-action@sha256:b868b74edf417361574facb0f820e16b00ef82cbf06847df30e14d43eb29846e # :latest on 2026-11-30
+        image: nalusolutionsgmbh/owasp-maven-action@sha256:40f0ccdd57d160e4000d6200b42e9962c77f64881480802cc81e712d33abb99b # :latest on 2026-12-01
         options: --entrypoint /bin/sh --name owasp-db --hostname owasp-db
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
