@@ -24,9 +24,9 @@ particular:
 pololei has no runtime dependencies; `pololei-gwt` uses the `gwt-user` version of the application.
 The build is checked with OWASP Dependency-Check in every CI build. The scan uses a database image
 that is pinned by digest, and the build fails if its vulnerability data is older than 14 days. The
-workflow `update-owasp-image.yaml` proposes the digest of the current image every night as a pull
-request to `dev`; it changes nothing by itself, so the new digest is reviewed and checked by the
-build before it is merged.
+workflow `update-owasp-image.yaml` proposes the digest of the current image every Sunday as a pull
+request to `dev` with auto-merge. GitHub merges it once the build, including the scan with the new
+data, is green; a red build leaves the pull request open and opens an issue.
 
 ## How releases are built
 
