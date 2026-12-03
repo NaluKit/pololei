@@ -27,6 +27,9 @@ reference in `docs/api/<version>.md`.
 
 ### Changed
 
+- CI: the step "Extract Maven project version" of the deploy job prints the Maven error when it fails
+  (before, the error was swallowed by the command substitution and only "exit code 1" showed up) and
+  retries downloads from Maven Central.
 - CI: the `owasp` job runs on the OWASP database image of 2026-12-01 and waits for the `ci-scripts` job;
   changes to `Comparsion.md` alone no longer start a push build.
 - The README now states the versioning policy (Semantic Versioning, patch, minor and major
