@@ -34,6 +34,13 @@ reference in `docs/api/<version>.md`.
   changes to `Comparsion.md` alone no longer start a push build.
 - The README now states the versioning policy (Semantic Versioning, patch, minor and major
   releases, no fixed release calendar) in the section "Releases and security".
+- The README links the guides on the website, and the pages in `docs/` link their English and German version there.
+
+### Fixed
+
+- The project and source code links in the POMs of the modules no longer lead to missing pages: Maven appended the
+  artifact ID to the inherited address. The project link now opens the
+  [Pololei website](https://www.nalukit.org/content/pololei/index.html).
 
 ## [1.1.0] - 2026-11-29
 

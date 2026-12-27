@@ -1,5 +1,8 @@
 # Registry data audit (pololei vs. iban4j)
 
+This page is also on the website, in [English](https://www.nalukit.org/content/pololei/registry-audit.html) and
+[German](https://www.nalukit.org/de/content/pololei/registry-audit.html).
+
 This audit compares the IBAN country data of pololei with
 [iban4j](https://github.com/arturmkrtchyan/iban4j/tree/b2f6be595cdd30cd722ef9d1706da0d100ba8eff), commit `b2f6be5`
 (21 October 2026). It records every difference, the source pololei relies on and the decision. Each decision is

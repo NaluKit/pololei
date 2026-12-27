@@ -1,5 +1,8 @@
 # Migrating from iban4j to pololei
 
+This page is also on the website, in [English](https://www.nalukit.org/content/pololei/migration-iban4j.html) and
+[German](https://www.nalukit.org/de/content/pololei/migration-iban4j.html).
+
 This guide maps the public API of [iban4j](https://github.com/arturmkrtchyan/iban4j) to pololei. It was checked
 against iban4j commit
 [`b2f6be5`](https://github.com/arturmkrtchyan/iban4j/tree/b2f6be595cdd30cd722ef9d1706da0d100ba8eff)

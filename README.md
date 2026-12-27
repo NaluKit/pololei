@@ -12,6 +12,13 @@
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.nalukit/pololei.svg?colorB=44cc11)](https://central.sonatype.com/artifact/io.github.nalukit/pololei)
 [![Build](https://github.com/NaluKit/pololei/actions/workflows/build.yaml/badge.svg?branch=main)](https://github.com/NaluKit/pololei/actions/workflows/build.yaml)
 
+**[Website](https://www.nalukit.org/content/pololei/index.html)** ·
+[Quickstart](https://www.nalukit.org/content/pololei/quickstart.html) ·
+[API reference](https://www.nalukit.org/content/pololei/api.html) ·
+[Modules](https://www.nalukit.org/content/pololei/modules.html) ·
+[Library comparison](https://www.nalukit.org/content/pololei/library-comparison.html) ·
+[Deutsch](https://www.nalukit.org/de/content/pololei/index.html)
+
 IBAN and BIC validation for Java and GWT: parsing, check digits, national check digits, BBAN fields,
 formatting, IBAN and BIC creation, EPC QR code (GiroCode) payloads and SEPA Creditor Identifiers.
 
@@ -19,6 +26,26 @@ formatting, IBAN and BIC creation, EPC QR code (GiroCode) payloads and SEPA Cred
 
 pololei is the successor of [iban4g](https://github.com/nalukit/iban4g): a new, smaller API, country data
 generated from the SWIFT IBAN registry, and one code base for the JVM and GWT.
+
+## Guides on the website
+
+The [Pololei website](https://www.nalukit.org/content/pololei/index.html) has step-by-step guides with examples and
+their output, in English and [German](https://www.nalukit.org/de/content/pololei/index.html):
+
+| Task                                                | English                                                                                                                  | German                                                                                                             |
+|-----------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| Validate an IBAN                                    | [Validate an IBAN in Java](https://www.nalukit.org/content/pololei/quickstart.html)                                      | [IBAN in Java validieren](https://www.nalukit.org/de/content/pololei/quickstart.html)                              |
+| Calculate an IBAN from bank code and account number | [Calculate an IBAN in Java](https://www.nalukit.org/content/pololei/calculate-iban.html)                                 | [IBAN in Java berechnen](https://www.nalukit.org/de/content/pololei/calculate-iban.html)                           |
+| Validate a BIC                                      | [Validate a BIC (SWIFT code) in Java](https://www.nalukit.org/content/pololei/validate-bic.html)                         | [BIC (SWIFT-Code) in Java prüfen](https://www.nalukit.org/de/content/pololei/validate-bic.html)                    |
+| Create an EPC QR code                               | [Create an EPC QR code (GiroCode) in Java](https://www.nalukit.org/content/pololei/create-epc-qr-code.html)              | [GiroCode (EPC-QR-Code) in Java erzeugen](https://www.nalukit.org/de/content/pololei/create-epc-qr-code.html)      |
+| Validate a SEPA Creditor Identifier                 | [Validate a SEPA Creditor Identifier in Java](https://www.nalukit.org/content/pololei/validate-creditor-identifier.html) | [Gläubiger-ID (SEPA) in Java prüfen](https://www.nalukit.org/de/content/pololei/validate-creditor-identifier.html) |
+| Migrate from iban4j                                 | [Migrate from iban4j to Pololei](https://www.nalukit.org/content/pololei/migration-iban4j.html)                          | [Von iban4j zu Pololei migrieren](https://www.nalukit.org/de/content/pololei/migration-iban4j.html)                |
+| Migrate from iban4g                                 | [Migrate from iban4g to Pololei](https://www.nalukit.org/content/pololei/migration-iban4g.html)                          | [Von iban4g zu Pololei migrieren](https://www.nalukit.org/de/content/pololei/migration-iban4g.html)                |
+
+It also describes the [modules](https://www.nalukit.org/content/pololei/modules.html), the
+[BBAN fields per country](https://www.nalukit.org/content/pololei/bban-fields.html) and the
+[national check digits](https://www.nalukit.org/content/pololei/national-checks.html). The website describes the
+latest release, this README the current source tree including unreleased features.
 
 ## The name
 
@@ -152,6 +179,8 @@ Errors are reported in this order: `EMPTY`, `INVALID_FORMAT` (only with an expli
 input, at most a single character, the country code or the check digits, so they can be logged without leaking
 account numbers.
 
+Step by step on the website: [validate an IBAN in Java](https://www.nalukit.org/content/pololei/quickstart.html).
+
 ### National check digits
 
 Many countries protect the BBAN with national check digits, for example the French RIB key. An `IbanValidator`
@@ -274,6 +303,8 @@ The BBAN is described in one of three ways, which cannot be mixed: the complete 
 `IllegalStateException` if the BBAN is described in more than one way. `Iban.random(...)` does not calculate
 national check digits; use `buildRandom` with `nationalCheckDigits(true)` for that.
 
+Step by step on the website: [calculate an IBAN in Java](https://www.nalukit.org/content/pololei/calculate-iban.html).
+
 ## BIC
 
 ```java
@@ -307,6 +338,8 @@ syntactic validity is neither a SWIFT registration nor a guarantee that no real 
 A BIC has 8 or 11 letters or digits, and characters 5-6 must be a known ISO 3166-1 country code (including XK
 for Kosovo). Following ISO 9362:2022, the first four characters may contain digits. Whether a BIC is actually
 registered with SWIFT cannot be checked offline and is not checked.
+
+Step by step on the website: [validate a BIC in Java](https://www.nalukit.org/content/pololei/validate-bic.html).
 
 ## EPC QR code
 
@@ -345,6 +378,8 @@ of whitespace only is rejected (a name of whitespace only does not satisfy the m
 checked against the ISO 20022 code list and may be in lower case, as EPC069-12 allows. `build()` throws an
 `IllegalArgumentException` that names the field if a rule is violated.
 
+Step by step on the website: [create an EPC QR code (GiroCode) in Java](https://www.nalukit.org/content/pololei/create-epc-qr-code.html).
+
 ## SEPA Creditor Identifier
 
 `pololei-creditor` parses and validates SEPA Creditor Identifiers (CI, EPC262-08), the identifier of a creditor in
@@ -372,6 +407,8 @@ Input may contain whitespace and lower case letters. `parse` throws `InvalidCred
 `CreditorIdentifierError` and, where it applies, the position; `tryParse`, `isValid` and `validate` never throw.
 A valid identifier is formally correct, not necessarily issued: Creditor Identifiers are assigned by national
 authorities, and `of(...)` only calculates check digits, for example for test data.
+
+Step by step on the website: [validate a SEPA Creditor Identifier in Java](https://www.nalukit.org/content/pololei/validate-creditor-identifier.html).
 
 ## Country data
 
@@ -556,6 +593,7 @@ Classpath Exception. Preserve the applicable licenses and notices when distribut
 
 ## Contact
 
+The documentation is on the [Pololei website](https://www.nalukit.org/content/pololei/index.html).
 Questions and feedback are welcome in the NaluKit chat room on Element,
 [#Nalukit42_Lobby:gitter.im](https://app.element.io/#/room/#Nalukit42_Lobby:gitter.im) (the former Gitter room).
 Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).

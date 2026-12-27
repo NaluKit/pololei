@@ -1,5 +1,8 @@
 # National check digits
 
+This page is also on the website, in [English](https://www.nalukit.org/content/pololei/national-checks.html) and
+[German](https://www.nalukit.org/de/content/pololei/national-checks.html).
+
 The IBAN check digits (ISO 7064 MOD 97-10) protect the whole IBAN. Many countries also have national check digits
 inside the BBAN. pololei checks them on request:
 

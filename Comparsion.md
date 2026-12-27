@@ -2,7 +2,7 @@
 
 Geprüft am **29. November 2026**, ab **19:48 Uhr Europe/Berlin**. Referenz ist das veröffentlichte **Pololei 1.1.0**. Der zusätzlich gelesene Entwicklungsstand `c527547eef69c66d5ade8e6116170d02fff388ec` enthält laut Changelog danach eine Änderung an der Build-Infrastruktur; die Bibliotheks-API wird dadurch nicht erweitert.
 
-Der Aufbau folgt Paniolos `Comparsion.md`: Besonderheiten, Detailvergleich, weitere Bibliotheken, Grenzen und Quellen. Eine filter- und durchsuchbare Fassung steht in [index.html](docs/library-comparison/index.html) ([Englisch](docs/library-comparison/feature-matrix.html)). Alle **20 erfassten Alternativen** sind im [Inventar](docs/library-comparison/Bibliotheken.md) und in der [Featurematrix](docs/library-comparison/Feature-Matrix.md) aufgeführt. „Nicht belegt“ bedeutet fehlenden Nachweis in den geprüften Quellen. Daraus folgt nicht, dass eine eigene Integration unmöglich wäre.
+Der Aufbau folgt Paniolos `Comparsion.md`: Besonderheiten, Detailvergleich, weitere Bibliotheken, Grenzen und Quellen. Eine filter- und durchsuchbare Fassung steht in [index.html](docs/library-comparison/index.html) ([Englisch](docs/library-comparison/feature-matrix.html)) und auf der [Website](https://www.nalukit.org/de/content/pololei/library-comparison.html). Alle **20 erfassten Alternativen** sind im [Inventar](docs/library-comparison/Bibliotheken.md) und in der [Featurematrix](docs/library-comparison/Feature-Matrix.md) aufgeführt. „Nicht belegt“ bedeutet fehlenden Nachweis in den geprüften Quellen. Daraus folgt nicht, dass eine eigene Integration unmöglich wäre.
 
 ## Was Pololei auszeichnet
 

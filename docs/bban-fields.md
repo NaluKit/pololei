@@ -1,5 +1,8 @@
 # BBAN fields and the account number
 
+This page is also on the website, in [English](https://www.nalukit.org/content/pololei/bban-fields.html) and
+[German](https://www.nalukit.org/de/content/pololei/bban-fields.html).
+
 ## Decision: `accountNumber()` keeps its meaning, the national fields are added
 
 *Status: implemented since 1.0.0-rc01; no incompatible change.*

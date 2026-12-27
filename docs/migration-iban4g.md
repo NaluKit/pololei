@@ -1,5 +1,8 @@
 # Migrating from iban4g to pololei
 
+This page is also on the website, in [English](https://www.nalukit.org/content/pololei/migration-iban4g.html) and
+[German](https://www.nalukit.org/de/content/pololei/migration-iban4g.html).
+
 ## Dependencies
 
 | iban4g                                 | pololei                                     |
