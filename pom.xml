@@ -82,7 +82,7 @@
     <plugin.javadoc.version>3.12.0</plugin.javadoc.version>
     <plugin.license.version>5.1.2</plugin.license.version>
     <plugin.resources.version>3.5.0</plugin.resources.version>
-    <plugin.source.version>3.4.0</plugin.source.version>
+    <plugin.source.version>3.5.0</plugin.source.version>
     <plugin.surefire.version>3.7.0</plugin.surefire.version>
 
     <!-- Java 21 is the minimum for building and running pololei. The sources shared with GWT
