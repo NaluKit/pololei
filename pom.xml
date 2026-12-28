@@ -72,17 +72,17 @@
     <!-- H2 driver of dependency-check-maven (driver.h2database.version of its parent POM); the
          plugin uses it and scripts/ci/check-owasp-db-age.sh reads the database with it -->
     <plugin.dependency-check.h2.version>2.6.260</plugin.dependency-check.h2.version>
-    <plugin.enforcer.version>3.7.0</plugin.enforcer.version>
+    <plugin.enforcer.version>3.8.0</plugin.enforcer.version>
     <plugin.flatten.version>1.10.1</plugin.flatten.version>
     <plugin.gpg.version>3.2.8</plugin.gpg.version>
-    <plugin.gwt.version>1.3.0</plugin.gwt.version>
+    <plugin.gwt.version>1.4.0</plugin.gwt.version>
     <plugin.jar.version>3.5.1</plugin.jar.version>
     <plugin.deploy.version>3.2.0</plugin.deploy.version>
     <plugin.install.version>3.2.0</plugin.install.version>
     <plugin.javadoc.version>3.12.0</plugin.javadoc.version>
     <plugin.license.version>5.1.2</plugin.license.version>
     <plugin.resources.version>3.5.0</plugin.resources.version>
-    <plugin.source.version>3.4.0</plugin.source.version>
+    <plugin.source.version>3.5.0</plugin.source.version>
     <plugin.surefire.version>3.7.0</plugin.surefire.version>
 
     <!-- Java 21 is the minimum for building and running pololei. The sources shared with GWT
