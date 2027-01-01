@@ -32,8 +32,10 @@ reference in `docs/api/<version>.md`.
   retries downloads from Maven Central.
 - CI: the `owasp` job runs on the OWASP database image of 2026-12-01 and waits for the `ci-scripts` job;
   changes to `Comparsion.md` alone no longer start a push build.
-- The README now states the versioning policy (Semantic Versioning, patch, minor and major
-  releases, no fixed release calendar) in the section "Releases and security".
+- The README now states the versioning policy: version numbers are based on Semantic Versioning, but small API
+  changes, such as new components of a record, are part of a minor release, and a major release is reserved for
+  large changes that are collected. Minor releases usually appear every four to eight weeks. See
+  [Versioning and release cadence](README.md#versioning-and-release-cadence).
 - The README links the guides on the website, and the pages in `docs/` link their English and German version there.
 
 ### Fixed
